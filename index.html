@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>喂，醒着吗？〜病娇女友的审问电话〜</title>
+<meta name="description" content="困得要死却挂不掉的电话，病娇女友的审问夜。困意与不信任感夹击之下，你能撑过全部问题吗？困到极点时，「不该说的真心话」就要脱口而出了。">
+<meta property="og:title" content="喂，醒着吗？">
+<meta property="og:description" content="困得要死却挂不掉的电话，病娇女友的审问夜。困意与不信任感夹击之下，你能撑过全部问题吗？困到极点时，「不该说的真心话」就要脱口而出了。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://1ave1.github.io/shenye-shenwen/">
+<meta property="og:site_name" content="RED FREE GAMES">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1ave1.github.io/shenye-shenwen/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://1ave1.github.io/shenye-shenwen/og.png">
+<link rel="canonical" href="https://1ave1.github.io/shenye-shenwen/">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;
+    background:#07060e; color:#eef1f6;
+    display:flex; align-items:flex-start; justify-content:center;
+    min-height:100dvh; overflow-x:hidden;
+    user-select:none; -webkit-user-select:none; touch-action:manipulation;
+  }
+  #stage { position:relative; width:min(480px,100vw); height:100dvh; background:linear-gradient(180deg,#141126 0%,#0a0918 55%,#060510 100%); overflow:hidden; display:flex; flex-direction:column; }
+  @media (min-width:520px){ #stage{ height:96dvh; margin:2dvh 0; border-radius:28px; border:1px solid #2c2750; box-shadow:0 24px 70px rgba(0,0,0,.7); } }
+  /* 通话头部 */
+  #callbar { display:flex; align-items:center; gap:10px; padding:14px 16px 10px; z-index:10; flex:none; }
+  #callbar .ava { width:46px; height:46px; border-radius:50%; background:linear-gradient(140deg,#ff7eb0,#b04df0); display:flex; align-items:center; justify-content:center; font-size:24px; flex:none; box-shadow:0 0 0 2px rgba(255,255,255,.15); }
+  #callbar .who { flex:1; }
+  #callbar .name { font-size:16px; font-weight:800; }
+  #callbar .stat { font-size:11.5px; color:#9fe8a8; }
+  #callTime { font-size:13px; font-weight:700; opacity:.8; font-variant-numeric:tabular-nums; }
+  /* 状态条 */
+  #gauges { padding:2px 16px 8px; z-index:10; flex:none; }
+  .gauge { display:flex; align-items:center; gap:8px; margin-top:6px; }
+  .gauge .gl { font-size:12px; font-weight:800; width:86px; flex:none; }
+  .gauge .gtrack { flex:1; height:11px; border-radius:999px; background:rgba(255,255,255,.10); overflow:hidden; }
+  .gauge .gfill { height:100%; width:0%; border-radius:999px; transition:width .4s ease; }
+  #gSleep { background:linear-gradient(90deg,#6a5cff,#b04df0); }
+  #gSusp { background:linear-gradient(90deg,#ff9d5c,#ff4d6d); }
+  .gauge .gv { font-size:12px; font-weight:800; width:30px; text-align:right; font-variant-numeric:tabular-nums; }
+  #rateMul.wave { color:#7fd8ff; animation:wpulse .8s ease-in-out infinite; }
+  @keyframes wpulse { 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+  #rateMul, .rmPad { font-size:11px; font-weight:800; color:#c9b8ff; width:76px; flex:none; font-variant-numeric:tabular-nums; }
+  /* 当前台词（固定在顶部） */
+  #nowBox { flex:none; margin:8px 14px 2px; background:linear-gradient(160deg,#2c2145,#1d1832); border:1px solid rgba(255,126,176,.45); border-radius:16px; padding:12px 14px; z-index:10; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+  #nowBox .nwho { font-size:11.5px; font-weight:800; color:#ff9db4; margin-bottom:5px; }
+  #nowText { font-size:16.5px; font-weight:700; line-height:1.6; }
+  /* 对话记录 */
+  #log { flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:10px 14px 6px; display:flex; flex-direction:column; gap:9px; z-index:5; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.25) transparent; }
+  #log::-webkit-scrollbar { width:5px; }
+  #log::-webkit-scrollbar-thumb { background:rgba(255,255,255,.22); border-radius:999px; }
+  .bbl { max-width:82%; padding:10px 13px; border-radius:16px; font-size:14.5px; line-height:1.55; animation:bin .25s ease; word-break:break-word; }
+  @keyframes bin { from{ transform:translateY(8px); opacity:0; } to{ transform:translateY(0); opacity:1; } }
+  .bbl.her { align-self:flex-start; background:#262038; border-bottom-left-radius:4px; }
+  .bbl.me { align-self:flex-end; background:#31456e; border-bottom-right-radius:4px; }
+  .bbl.sys { align-self:center; background:transparent; color:#ffd76a; font-size:12.5px; font-weight:700; text-align:center; padding:2px 8px; }
+  .bbl.react { align-self:flex-start; background:#33222f; border:1px solid rgba(255,126,176,.35); border-bottom-left-radius:4px; }
+  /* 操作区 */
+  #ctrl { padding:10px 14px 16px; z-index:10; flex:none; background:linear-gradient(180deg,rgba(6,5,16,0),rgba(6,5,16,.92) 30%); }
+  #qcount { font-size:12px; font-weight:800; color:#aab4d4; margin-bottom:8px; text-align:center; }
+  .opt { display:block; width:100%; text-align:left; padding:13px 15px; margin-top:8px; border-radius:14px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.07); color:#fff; font-size:14.5px; line-height:1.5; cursor:pointer; font-family:inherit; }
+  .opt:active { background:rgba(255,255,255,.16); }
+  #honneBtn { display:none; width:100%; margin-top:12px; padding:16px; border-radius:14px; border:2px solid #ff4d6d; background:linear-gradient(180deg,#5e1630,#3d0f22); color:#ffd7e0; font-size:15.5px; font-weight:900; cursor:pointer; font-family:inherit; animation:hpulse 1.1s infinite; }
+  @keyframes hpulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.03); } }
+  #honneBtn .hl { display:block; font-size:11px; font-weight:700; color:#ff9db4; margin-bottom:3px; }
+  #optsWrap.sway, #nowBox.sway { animation:sway 2.6s ease-in-out infinite; }
+  @keyframes sway { 0%,100%{ transform:rotate(-.5deg); } 50%{ transform:rotate(.5deg); } }
+  /* 附和 */
+  #aizuchi { display:none; }
+  #aizuchi .amon { font-size:13.5px; line-height:1.6; background:#262038; border-radius:14px; padding:11px 13px; }
+  #timingWrap { margin-top:12px; }
+  #timingBar { position:relative; height:22px; border-radius:999px; background:rgba(255,255,255,.10); overflow:hidden; }
+  #timingZone { position:absolute; top:0; bottom:0; background:rgba(110,255,160,.45); border-left:2px solid #6effa0; border-right:2px solid #6effa0; }
+  #timingMark { position:absolute; top:0; bottom:0; width:4px; background:#fff; border-radius:2px; box-shadow:0 0 8px #fff; }
+  #unBtn { display:block; width:100%; margin-top:12px; padding:15px; border-radius:999px; border:none; background:linear-gradient(90deg,#ff7eb0,#b04df0); color:#fff; font-size:17px; font-weight:900; cursor:pointer; font-family:inherit; }
+  #aizuchi .ahint { text-align:center; font-size:12px; opacity:.7; margin-top:8px; }
+  /* 拍脸颊按钮 */
+  #slapBtn { display:none; width:100%; margin-top:10px; padding:10px; border-radius:999px; border:1px dashed rgba(255,255,255,.4); background:rgba(255,255,255,.05); color:#dfe6ff; font-size:13px; font-weight:800; cursor:pointer; font-family:inherit; }
+  /* 关卡選択 */
+  #stageList { width:100%; margin-top:18px; display:flex; flex-direction:column; gap:9px; }
+  #stageList .sl-t { font-size:12px; font-weight:800; color:#aab4d4; text-align:center; }
+  .stageCard { text-align:left; padding:13px 15px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05); color:#fff; cursor:pointer; font-family:inherit; width:100%; }
+  .stageCard .st-t { font-size:15.5px; font-weight:900; }
+  .stageCard .st-d { font-size:12px; opacity:.75; margin-top:3px; line-height:1.6; }
+  .stageCard .st-badge { font-size:11.5px; font-weight:800; color:#ffd76a; margin-left:8px; }
+  .stageCard.sel { border-color:#ff7eb0; background:rgba(255,126,176,.14); box-shadow:0 0 0 1px #ff7eb0 inset; }
+  .stageCard.rage { border-color:rgba(255,77,109,.55); }
+  .stageCard.rage.sel { border-color:#ff4d6d; background:rgba(255,77,109,.16); box-shadow:0 0 0 1px #ff4d6d inset; }
+  /* 开始／结果遮罩层 */
+  .overlay { position:absolute; inset:0; z-index:80; background:#07060e; display:none; flex-direction:column; align-items:center; justify-content:flex-start; padding:28px 24px; text-align:center; overflow-y:auto; }
+  .overlay.on { display:flex; }
+  /* 底部容易被 App 内浏览器栏挡住，所以多留些空间 */
+  .overlay { padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px)); }
+  /* 内容比屏幕高时从上往下排布并滚动（用 center 的话顶部会被切掉，回不来） */
+  .overlay > :first-child { margin-top:auto; }
+  .overlay > :last-child { margin-bottom:auto; }
+  .overlay .ttl { font-size:30px; font-weight:900; line-height:1.35; }
+  #endResult { font-size:clamp(40px, 13vw, 56px); white-space:nowrap; font-weight:900; line-height:1.1; letter-spacing:.02em; }
+  #endResult small { white-space:normal; display:block; margin-top:8px; font-size:15px; font-weight:800; letter-spacing:0; opacity:.9; }
+  #endResult.win { color:#7dffb0; text-shadow:0 0 24px rgba(125,255,176,.45); }
+  #endResult.lose { color:#ff5f7e; text-shadow:0 0 24px rgba(255,95,126,.45); }
+  #endScr .ttl { margin-top:18px; font-size:24px; }
+  .overlay .sub { margin-top:12px; font-size:14px; line-height:1.8; opacity:.85; }
+  .overlay .howto { margin-top:16px; text-align:left; font-size:13px; line-height:1.9; background:rgba(255,255,255,.06); border-radius:14px; padding:14px 18px; }
+  .bigbtn { margin-top:22px; padding:15px 42px; border-radius:999px; border:none; background:linear-gradient(90deg,#ff7eb0,#b04df0); color:#fff; font-size:17px; font-weight:900; cursor:pointer; font-family:inherit; box-shadow:0 10px 30px rgba(176,77,240,.4); }
+  .ghostbtn { margin-top:12px; padding:11px 30px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:transparent; color:#fff; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  #endLine { margin-top:16px; background:#fff; color:#131722; border-radius:14px; padding:16px 18px; width:100%; }
+  #endLine .el { font-size:11.5px; font-weight:800; color:#8a5a70; }
+  #endLine .ev { font-size:19px; font-weight:900; margin-top:4px; line-height:1.5; }
+  #endStats { margin-top:14px; font-size:13.5px; line-height:1.9; opacity:.9; }
+  #zukan { margin-top:16px; width:100%; text-align:left; }
+  #zukan .zt { font-size:13px; font-weight:800; margin-bottom:8px; text-align:center; }
+  .zend { display:flex; gap:9px; align-items:center; background:rgba(255,255,255,.06); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:13px; }
+  .zend .zi { font-size:18px; }
+  .zend.locked { opacity:.45; }
+  details.hz { margin-top:12px; background:#17142a; border-radius:10px; padding:9px 12px; font-size:13px; }
+  details.hz summary { font-weight:800; cursor:pointer; text-align:center; }
+  .hzi { margin-top:7px; padding-top:7px; border-top:1px solid rgba(255,255,255,.08); line-height:1.5; }
+  .hzg { margin-top:12px; font-size:12px; font-weight:900; color:#ff9db4; }
+  .hzi .hq { display:block; font-size:11px; opacity:.6; }
+  .hzi.locked { opacity:.45; }
+  #endStats .ttlb { display:inline-block; margin-bottom:6px; padding:4px 14px; border-radius:999px; background:rgba(255,215,106,.14); border:1px solid rgba(255,215,106,.5); color:#ffd76a; font-weight:900; }
+  .sitelink { margin-top:18px; font-size:12px; line-height:1.8; opacity:.75; }
+  .sitelink a { color:#ffd76a; font-weight:800; }
+  .foot { padding:10px 16px calc(40px + env(safe-area-inset-bottom, 0px)); text-align:center; font-size:10px; color:rgba(255,255,255,.35); }
+  .credit { margin-top:14px; font-size:11px; line-height:1.9; color:rgba(255,255,255,.42); }
+  .credit a { color:#ffd76a; font-weight:800; }
+  /* 屏幕偏矮的设备：压缩操作区，保证对话记录的高度 */
+  @media (max-height:700px){
+    #callbar { padding:8px 14px 4px; }
+    #callbar .ava { width:36px; height:36px; font-size:19px; }
+    #gauges { padding:0 14px 4px; }
+    .gauge { margin-top:4px; }
+    #nowBox { margin:6px 12px 0; padding:8px 12px; }
+    #nowBox .nwho { margin-bottom:2px; }
+    #nowText { font-size:15px; line-height:1.5; }
+    #ctrl { padding:6px 12px 8px; }
+    #qcount { margin-bottom:4px; }
+    .opt { padding:9px 12px; margin-top:6px; font-size:13.5px; line-height:1.4; }
+    #honneBtn { margin-top:8px; padding:9px; font-size:14px; }
+    #slapBtn { margin-top:6px; padding:7px; font-size:12px; }
+    .foot { padding:4px 16px calc(28px + env(safe-area-inset-bottom, 0px)); }
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9601375144116186"
+     crossorigin="anonymous"></script>
+<!-- Google Analytics 4（RED FREE GAMES 通用）。仅在正式环境（github.io）统计。画面不显示任何东西 -->
+<script data-ga="1">
+(function () {
+  var GA_ID = 'G-FC7LD0DJTQ';
+  if (!/\.github\.io$/.test(location.hostname)) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', GA_ID);
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID); document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="callbar">
+    <div class="ava">👩</div>
+    <div class="who"><div class="name">美咲 ❤️</div><div class="stat" id="callStat">● 通话中</div></div>
+    <div id="callTime">00:00</div>
+  </div>
+  <div id="gauges">
+    <div class="gauge"><span class="gl">😴 困意</span><div class="gtrack"><div class="gfill" id="gSleep"></div></div><span class="gv" id="vSleep">0</span><span id="rateMul"></span></div>
+    <div class="gauge"><span class="gl">💔 不信任感</span><div class="gtrack"><div class="gfill" id="gSusp"></div></div><span class="gv" id="vSusp">0</span><span class="rmPad"></span></div>
+  </div>
+
+  <div id="nowBox"><div class="nwho">👩 美咲 ─ 现在的台词</div><div id="nowText">…</div></div>
+
+  <div id="log"></div>
+
+  <div id="ctrl">
+    <div id="qcount"></div>
+    <div id="optsWrap"></div>
+    <button id="honneBtn" onclick="NK.honne()"></button>
+    <div id="aizuchi">
+      <div class="amon" id="amonText"></div>
+      <div id="timingWrap"><div id="timingBar"><div id="timingZone"></div><div id="timingMark"></div></div></div>
+      <button id="unBtn" onclick="NK.un()">嗯</button>
+      <div class="ahint">在绿色区域按下「嗯」（按偏了会被起疑）</div>
+    </div>
+    <button id="slapBtn" onclick="NK.slap()">👋 拍脸颊（还剩<span id="slapLeft">3</span>次／会被声音起疑）</button>
+  </div>
+
+  <div class="foot">本作纯属虚构。现实中的她，应该要温柔一点……吧。</div>
+
+  <div class="overlay on" id="startScr">
+    <div class="ttl">喂，醒着吗？</div>
+    <div class="sub">凌晨一点。明明很困，她打来的电话却迟迟不挂。<br>而且今晚是「审问模式」。</div>
+    <div class="howto">
+      😴 <b>困意</b>会随时间上升。满 100 就会被发现睡着。<br>
+      ⏱️ 你犹豫<b>得越久，困意涨得越快</b>。通话拖得越长，涨得越快。<br>
+      🌊 偶尔<b>困意浪潮</b>来，困意会猛然加速。<br>
+      💔 <b>不信任感</b>答错话，不信任感就会上升。满 100 就「算了，分手吧」。一旦累积，她心情会变差，越来越难获得原谅。<br>
+      💗 连续答得好，她会<b>撒娇模式</b>。声音变得甜腻，让你更困。<br>
+      🔁 好听的<b>承诺</b>，之后<b>追问</b>。<br>
+      问题每次都是随机的，正确选项的位置也会被打乱。<br>
+      当困意接近极限，就会出现<b>「真心话」</b>的按钮会出现。可别按啊，绝对别按啊。
+    </div>
+    <div id="stageList"></div>
+    <button class="bigbtn" onclick="NK.start()">📞 接电话</button>
+    <div id="zukanStart" style="width:100%"></div>
+    <p class="credit">中文本地化改编自
+      <a href="https://red-freegames.github.io/neoki/">ねえ、起きてる？</a><br>
+      原作者 red-freegames ・ 本地化
+      <a href="https://github.com/1ave1/shenyey-wenda">1ave1/shenyey-wenda</a></p>
+  </div>
+
+  <div class="overlay" id="endScr">
+    <div id="endResult"></div>
+    <div class="ttl" id="endTitle"></div>
+    <div class="sub" id="endSub"></div>
+    <div id="endLine" style="display:none"><div class="el">最后脱口而出的一句话</div><div class="ev" id="endLineText"></div></div>
+    <div id="endStats"></div>
+    <button class="bigbtn" onclick="NK.shareX()">𝕏 分享</button>
+    <button class="ghostbtn" onclick="location.reload()">再打一次电话</button>
+    <div id="zukan" style="width:100%"></div>
+    <p class="credit">中文本地化改编自
+      <a href="https://red-freegames.github.io/neoki/">ねえ、起きてる？</a><br>
+      原作者 red-freegames ・ 本地化
+      <a href="https://github.com/1ave1/shenyey-wenda">1ave1/shenyey-wenda</a></p>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+/* ================= 设置・数据・逻辑 ================= */
+const STAGES = [
+  { id:'s1', short:'还醒着吗？', totalQ:10, tick:0.32, slowSec:12, slowPenalty:4, suspStart:0, creep:0, slapMax:4, honneAt:70, azBase:2.1, azWidthMul:1.3, aizuchiAfter:[2,5,8], rage:false,
+    accelDiv:14, accelGrace:3, rampDiv:360, comboSleep:1.5, comboMax:5, fuMax:1, waveStart:55, waveCycle:70, waveDur:7, waveMul:1.5,
+    hello:'还醒着吗？……就聊一小会儿？',
+    desc:'轻度病娇。可爱的吃醋程度，困意上涨也慢。全 10 题。' },
+  { id:'s2', short:'醒着吗？', totalQ:15, tick:0.32, slowSec:9, slowPenalty:6, suspStart:0, creep:0, slapMax:3, honneAt:65, azBase:1.7, azWidthMul:1.0, aizuchiAfter:[2,5,8,11,14], rage:false,
+    accelDiv:10, accelGrace:4, rampDiv:300, comboSleep:2, comboMax:5.5, fuMax:2, waveStart:45, waveCycle:55, waveDur:8, waveMul:1.8,
+    hello:'喂，醒着吗？……醒着呢吧。那就听我说。',
+    desc:'重度病娇。位置信息、联系方式、前女友……问题都很沉重。全 15 题。犹豫越久，困意涨得越快。' },
+  { id:'s3', short:'我累了', totalQ:18, tick:0.56, slowSec:6, slowPenalty:8, suspStart:30, creep:0.22, slapMax:2, honneAt:55, azBase:1.25, azWidthMul:0.7, aizuchiAfter:[2,5,8,11,14,17], rage:true, trapCount:2,
+    accelDiv:7, accelGrace:2, rampDiv:200, comboSleep:0, comboMax:0, fuMax:3, /* 心情差，所以不会进入撒娇模式 */ waveStart:38, waveCycle:45, waveDur:7, waveMul:2.0,
+    hello:'喂……有句话想对你说。',
+    desc:'最终关。一开始她就在气头上。你对她好她也会发火，光是时间流逝也会积攒烦躁。困意加速与浪潮都是最高难度。还会混有地雷题。全 18 题。' },
+];
+const AIZUCHI_HIT = -4, AIZUCHI_MISS = 7, SLAP_SLEEP = -12, SLAP_SUSP = 5;
+/* opts: t=回答 d=不信任感增减 s=困意增减 r=她的反应（显示时会打乱顺序） */
+/* 关卡 1「还醒着吗？」：轻度病娇，可爱的吃醋程度 */
+const Q_S1 = [
+  { q:'我出现在你昨天的梦里了吗？', honne:'是出现了，不过是个你追着我的梦', opts:[
+    { t:'出现了哦。我们在两个人旅行', d:-6, s:2, r:'真的？那得变成「正梦」才行呢' },
+    { t:'我经常记不住梦呢', d:4, s:0, r:'……我可是每晚都在看你的梦' },
+    { t:'你说梦的事我会困扰', d:14, s:-4, r:'困扰啊。是吗' } ] },
+  { q:'我的声音，可爱吗？', honne:'有点刺耳', opts:[
+    { t:'可爱。全世界最好听的声音', d:-6, s:2, r:'……再多说点' },
+    { t:'嗯，一般般', d:4, s:0, r:'「一般般」啊' },
+    { t:'隔着电话听不太清', d:14, s:-4, r:'不只是没心情听吧？' } ] },
+  { q:'明天和我见面，期待吗？', honne:'说实话，我只想在家睡觉', opts:[
+    { t:'当然期待。几点、去哪儿，我都已经定好了', d:-6, s:2, mem:'plan', r:'真的？那我可期待了' },
+    { t:'很期待', d:4, s:0, r:'棒读……' },
+    { t:'明天我可能想睡个懒觉', d:14, s:-4, r:'果然睡眠比我重要啊' } ] },
+  { q:'我的生日，你还记得吗？', honne:'糟了，彻底忘了', opts:[
+    { t:'当然记得。我还准备了惊喜，你等着吧', d:-6, s:2, mem:'surprise', r:'……真的？那我可要期待了' },
+    { t:'记得吧，大概', d:4, s:0, r:'你说「大概」。刚才，你说了「大概」' },
+    { t:'诶，几月来着', d:14, s:-4, r:'……你果然忘了' } ] },
+  { q:'昨天我发你的照片，你认真看了吗？', honne:'没看', opts:[
+    { t:'看了。那个笑容，我存下来了', d:-6, s:2, mem:'savedPhoto', r:'…！你存了？…嘿嘿' },
+    { t:'看了哦', d:4, s:0, r:'感想呢？…没有吗？' },
+    { t:'照片太多了，分不清是哪一张', d:14, s:-4, r:'我只发了 1 张啊' } ] },
+  { q:'今天中午吃了什么？', honne:'不记得了。你很感兴趣？', opts:[
+    { t:'拉面。你之前说过喜欢的店，改天一起去吧', d:-6, s:2, r:'诶——你还记得啊。走！' },
+    { t:'拉面', d:4, s:0, r:'……就这？和谁？' },
+    { t:'你干嘛问这种事？', d:14, s:-4, r:'问都不行吗？有点寂寞' } ] },
+  { q:'我的 LINE，你回「已读」是不是太慢了？', honne:'我把通知关了', opts:[
+    { t:'抱歉，美咲的我想要安心地慢慢读', d:-6, s:2, r:'……什么啊，太狡猾的借口。原谅你' },
+    { t:'工作中没法看啊', d:4, s:0, r:'我知道啦，但～' },
+    { t:'是吗？你是不是太在意了？', d:14, s:-4, r:'被人说太在意，反而更在意' } ] },
+  { q:'今天发的照片，你注意到发型了吗？', honne:'哪里变了？', opts:[
+    { t:'注意到了。你剪刘海了吧，很好看', d:-6, s:2, r:'诶，好厉害！你是第一次注意到' },
+    { t:'你一直都这么可爱', d:4, s:0, r:'你糊弄我呢～？' },
+    { t:'诶，有什么变化吗？', d:14, s:-4, r:'……不过剪掉了 3 厘米' } ] },
+  { q:'除了我，还给谁发过「晚安」吗？', honne:'母親', opts:[
+    { t:'没有。「晚安」是美咲专用的', d:-6, s:2, r:'专用…嘿嘿，听着真好听' },
+    { t:'大概是家人吧', d:4, s:0, r:'是家人就安全。…真的是家人？' },
+    { t:'群里倒是说过', d:14, s:-4, r:'那个群里有女生吗？' } ] },
+  { q:'我跟别的男人说话，你吃醋吗？', honne:'才不吃', opts:[
+    { t:'吃。正直说有点讨厌', d:-6, s:2, r:'呵呵，会吃醋啊。你挺可爱的' },
+    { t:'看聊什么吧', d:4, s:0, r:'内容？你说哪种内容不行？' },
+    { t:'不就是一个女人聊聊天，很正常吧', d:14, s:-4, r:'……正常啊。可我会吃醋的' } ] },
+  { q:'我没在的时候，你都在做什么？', honne:'打游戏和 YouTube，尽情自由', opts:[
+    { t:'我在想接下来跟美咲聊什么', d:-6, s:2, r:'骗人～。不过很开心' },
+    { t:'游戏啊、YouTube 之类的', d:4, s:0, r:'游戏比我还开心吗？' },
+    { t:'尽情享受自由', d:14, s:-4, r:'自由？和我在一起你就不自由了' } ] },
+  { q:'我的喜好，能说出来吗？', honne:'甜的……总的来说？', opts:[
+    { t:'草莓塔。车站前那家店的', d:-6, s:2, r:'答对了！下次买给我' },
+    { t:'甜食', d:4, s:0, r:'大致就是！' },
+    { t:'诶咖喱？', d:14, s:-4, r:'那不是你最爱吃的吗' } ] },
+  { q:'今天，你想起我几次了？', honne:'现在是第 1 次', opts:[
+    { t:'数不清。总是突然就想起你', d:-6, s:2, r:'好狡猾的答案～。不过原谅你' },
+    { t:'好几次吧', d:4, s:0, r:'「好几次」？两次？' },
+    { t:'当时在上班，所以没怎么想', d:14, s:-4, r:'没怎么想……有点受打击' } ] },
+  { q:'我们的 LINE，你截图过吗？', honne:'没有。浪费空间', opts:[
+    { t:'有啊。偶尔翻回去看', d:-6, s:2, r:'诶，你在翻回去看？好害羞…' },
+    { t:'偶尔吧', d:4, s:0, r:'「偶尔」啊' },
+    { t:'我才不干那种事', d:14, s:-4, r:'可我在干' } ] },
+  { q:'周末，和我、和朋友，你更想跟谁玩？', honne:'友達', opts:[
+    { t:'跟美咲。朋友随时都能见', d:-6, s:2, r:'太好了。那把周末空出来' },
+    { t:'两个都重要', d:4, s:0, r:'「两个」啊……不过也行' },
+    { t:'这周和朋友约好了', d:14, s:-4, r:'……你是在告诉我之前就约好了' } ] },
+  { q:'我跟朋友介绍你的时候怎么说？', honne:'还没介绍过', opts:[
+    { t:'说是「我引以为傲的女朋友」', d:-6, s:2, r:'诶……真的？嘴角要压不住了' },
+    { t:'就说是女朋友', d:4, s:0, r:'「就」是……啊～' },
+    { t:'不太会提起她', d:14, s:-4, r:'不提啊……你在藏着她？' } ] },
+  { q:'下次约会想去哪儿？', honne:'想在家睡觉', opts:[
+    { t:'你之前提过的水族馆', d:-6, s:2, r:'你还记得？想去！' },
+    { t:'哪儿都行', d:4, s:0, r:'「哪儿都行」最让人困扰了～' },
+    { t:'想在家躺尸', d:14, s:-4, r:'你懂约会的意义吗？' } ] },
+  { q:'你有多喜欢我？', honne:'普通', opts:[
+    { t:'喜欢到说不出口的程度。…别逼我说', d:-6, s:2, r:'嘿嘿，就是想逼你说' },
+    { t:'我喜欢你的，当然', d:4, s:0, r:'「当然」是什么意思～' },
+    { t:'你每次都问这个呢', d:14, s:-4, r:'我希望你每次都回答！' } ] },
+  { q:'我的 LINE 头像换了，你注意到了吗？', honne:'之前那个是什么样来着', opts:[
+    { t:'注意到了。是上次那个烟花照片吧', d:-6, s:2, r:'你居然注意到了！那张我很喜欢' },
+    { t:'嗯，模模糊糊的', d:4, s:0, r:'「模模糊糊」啊～' },
+    { t:'诶，换过吗？', d:14, s:-4, r:'从昨天就换了' } ] },
+  { q:'我在手机上把你备注成什么？', honne:'美咲（2）', opts:[
+    { t:'「美咲❤」', d:-6, s:2, r:'连爱心都加上…！发个截图给我' },
+    { t:'就写全名', d:4, s:0, r:'太死板了～。像个业务员' },
+    { t:'「美咲（2）」', d:14, s:-4, r:'2 是什么？1 是谁？' } ] },
+  { q:'今天，你想过要见我吗？', honne:'没想过', opts:[
+    { t:'想过。午休的时候最想', d:-6, s:2, r:'午休的时候？你在干嘛～' },
+    { t:'嗯，多少有一点点', d:4, s:0, r:'「一点点」啊' },
+    { t:'昨天不是见过吗', d:14, s:-4, r:'昨天是昨天嘛' } ] },
+  { q:'我的口头禅，你知道什么吗？', honne:'「喂」', opts:[
+    { t:'是「喂，在听吗」吧。可爱的那种', d:-6, s:2, r:'你说可爱了。刚刚说的' },
+    { t:'大概是「喂」吧', d:4, s:0, r:'……嗯，差不多' },
+    { t:'什么口头禅？', d:14, s:-4, r:'我现在不就在说吗。喂' } ] },
+  { q:'第一次见面那天我穿什么，还记得吗？', honne:'怎么可能记得', opts:[
+    { t:'白色针织衫，配红围巾', d:-6, s:2, r:'……诶，好厉害。答对了' },
+    { t:'模模糊糊记得', d:4, s:0, r:'「模模糊糊」啊' },
+    { t:'连衣服都不记得', d:14, s:-4, r:'可我还记得' } ] },
+  { q:'睡前你会看我的照片吗？', honne:'不看', opts:[
+    { t:'看。看完了睡得特别好', d:-6, s:2, r:'……那我就每晚都发' },
+    { t:'偶尔吧', d:4, s:0, r:'偶尔？改成每晚' },
+    { t:'我睡前不看手机派', d:14, s:-4, r:'你现在不就在看' } ] },
+  { q:'别人说我「可爱」，你会怎么想？', honne:'你眼光倒是不错', opts:[
+    { t:'有点不高兴。但又挺骄傲', d:-6, s:2, r:'呵呵，挺复杂的' },
+    { t:'嗯，是会觉得「也对」', d:4, s:0, r:'你挺游刃有余嘛～' },
+    { t:'没什么特别感觉', d:14, s:-4, r:'没什么感觉？至少也该有点着急吧' } ] },
+  { q:'你觉得我哪里有点奇怪？', honne:'就是会问这种问题的地方', opts:[
+    { t:'跟猫说话还用敬语的地方。我喜欢', d:-6, s:2, r:'你一直在看着吗！？' },
+    { t:'嗯，好像没什么特别的', d:4, s:0, r:'好无聊～' },
+    { t:'半夜会问这种问题的地方', d:14, s:-4, r:'……刚才那句扣分' } ] },
+  { q:'想要和我情侣款的东西吗？', honne:'不需要', opts:[
+    { t:'情侣马克杯。想在家里用', d:-6, s:2, mem:'mug', r:'好啊，下次去看看' },
+    { t:'美咲想要的话都行', d:4, s:0, r:'不是我，是你想不想要' },
+    { t:'情侣款太羞耻了', d:14, s:-4, r:'谁都没说要情侣款' } ] },
+  { q:'今天发的表情，可爱吗？', honne:'你说哪个？', opts:[
+    { t:'可爱。我笑了一下', d:-6, s:2, r:'是吧～。那个是新的' },
+    { t:'嗯，看到了', d:4, s:0, r:'「看到了」，就这样？' },
+    { t:'表情发太多了分不清', d:14, s:-4, r:'……我只发了 1 个' } ] },
+  { q:'我最近有多了什么新优点吗？', honne:'至少没减少吧', opts:[
+    { t:'多了。你打电话时那困倦的声音', d:-6, s:2, r:'那说的不就是现在嘛' },
+    { t:'一直都这么喜欢', d:4, s:0, r:'一直一样…并没有变多' },
+    { t:'也不会那么频繁地增加吧', d:14, s:-4, r:'多起来嘛～' } ] },
+  { q:'如果我是猫，你会养我吗？', honne:'我对猫过敏', opts:[
+    { t:'会养。每天都摸', d:-6, s:2, r:'喵。…刚那句忘了吧' },
+    { t:'我大概会照顾吧', d:4, s:0, r:'你打算把我当流浪猫扔掉？' },
+    { t:'我是狗派', d:14, s:-4, r:'……你刚才说狗派？' } ] },
+  { q:'我生日的时候，你会写信给我吗？', honne:'因为我字丑，不要', opts:[
+    { t:'会写。字是丑了点，但请包容', d:-6, s:2, mem:'letter', r:'丑点没关系。那才好' },
+    { t:'贺卡的话倒是可以', d:4, s:0, r:'「倒是」，嗯' },
+    { t:'用 LINE 不行？', d:14, s:-4, r:'不行。要纸的' } ] },
+  { q:'想看我睡觉的脸吗？', honne:'不想', opts:[
+    { t:'想看。想一直看着', d:-6, s:2, r:'……那有点让人害羞' },
+    { t:'有机会的话', d:4, s:0, r:'创造个机会？' },
+    { t:'睡脸大家都差不多吧', d:14, s:-4, r:'我的可不一样' } ] },
+  { q:'和我在一起时，你玩手机玩得太多了吧？', honne:'是太多了', opts:[
+    { t:'抱歉。下次我就一直收进包里', d:-6, s:2, r:'……不用做到那种地步，不过我很开心' },
+    { t:'我只是在查东西', d:4, s:0, r:'你在查什么～' },
+    { t:'我没怎么碰', d:14, s:-4, r:'我每 3 分钟就看一次' } ] },
+  { q:'你真的把我当「女朋友」吗？', honne:'大概是吧', opts:[
+    { t:'当然。每天都这么想', d:-6, s:2, r:'每天…！对不起让你说出来了' },
+    { t:'当然这么想啊', d:4, s:0, r:'「当然」太轻描淡写了～' },
+    { t:'诶，为什么还要确认？', d:14, s:-4, r:'有时候也会想要确认' } ] },
+  { q:'我做的歌单，你听了吗？', honne:'第一首就暂停了', opts:[
+    { t:'听了。第 3 首最好', d:-6, s:2, r:'第 3 首！那首我最喜欢' },
+    { t:'稍微听了一点', d:4, s:0, r:'「稍微」是几首？' },
+    { t:'还没听', d:14, s:-4, r:'我两周前就发给你了' } ] },
+  { q:'今天，你和其他女生对视了吗？', honne:'有几个', opts:[
+    { t:'没有。走路时都在想美咲', d:-6, s:2, r:'以前也走着看着你呢，危险' },
+    { t:'不记得了～', d:4, s:0, r:'不记得的话，那就……算了' },
+    { t:'肯定会和几个人对视啊', d:14, s:-4, r:'「几个人」啊～' } ] },
+  { q:'我感冒了，你会来照顾我吗？', honne:'不想被传染', opts:[
+    { t:'会去。我带运动饮料和果冻', d:-6, s:2, mem:'care', r:'……果冻要桃味的' },
+    { t:'没事的话我就去', d:4, s:0, r:'「没事的话」啊～' },
+    { t:'会传染的，治好了再见吧', d:14, s:-4, r:'「治好了再见」太晚了' } ] },
+  { q:'我们的事，你跟你妈说了吗？', honne:'还没', opts:[
+    { t:'说了。我妈说想见见你', d:-6, s:2, r:'诶…好紧张。不过很开心' },
+    { t:'打算改天说', d:4, s:0, r:'「改天」啊～' },
+    { t:'我不跟父母说这种事的', d:14, s:-4, r:'关于我的事，是秘密' } ] },
+  { q:'电话挂断，你希望是我挂还是你挂？', honne:'我想现在就自己挂', opts:[
+    { t:'让美咲先挂。你的声音，我想听到最后', d:-6, s:2, r:'……那不就没法挂了吗' },
+    { t:'都行', d:4, s:0, r:'「都行」可不行哦～' },
+    { t:'那我挂了啊', d:14, s:-4, r:'还不行，还不能挂' } ] },
+  { q:'我今天有点可爱吗？', honne:'没看到，所以不知道', opts:[
+    { t:'不是有点，是相当', d:-6, s:2, r:'…「相当」，收下了' },
+    { t:'和平常一样可爱', d:4, s:0, r:'「和平常一样」啊' },
+    { t:'今天又没见面吧', d:14, s:-4, r:'照片我发过去了啊！' } ] },
+];
+/* 关卡 2「醒着吗？」：重度病娇，束缚・监视・试探 */
+const Q_S2 = [
+  { q:'为什么今天回消息这么慢？', honne:'非要一件事一件汇报吗？', opts:[
+    { t:'抱歉，会议拖长了。我一直很在意美咲', d:-6, s:2, r:'……真的？那就好' },
+    { t:'工作太忙，没注意到', d:4, s:0, r:'哦……' },
+    { t:'诶，慢了？不是很正常吗？', d:14, s:-4, r:'什么叫正常？我给你的联系，就只配这种待遇吗' } ] },
+  { q:'今天聚餐有女生吗？', honne:'有啊，还有可爱的', opts:[
+    { t:'有，不过一直在和男生聊棒球。要我发照片吗？', d:-6, s:2, mem:'photo', r:'……不用发。我相信你' },
+    { t:'只有公司的人', d:4, s:0, r:'「公司的人」啊…' },
+    { t:'有是有，但什么都没发生', d:14, s:-4, r:'越是说「什么都没发生」的人，越有鬼' } ] },
+  { q:'你喜欢我哪里？说 3 个', honne:'顔', opts:[
+    { t:'声音、笑起来的样子，还有像这样关心我这点', d:-6, s:2, r:'……呵呵，及格' },
+    { t:'温柔的地方吧', d:4, s:0, r:'只说 1 个？另外 2 个呢？' },
+    { t:'诶……全部？', d:14, s:-4, r:'「全部」是最不可信的答案' } ] },
+  { q:'如果我死了，你会怎么办？', honne:'可能会找新女友', opts:[
+    { t:'不想想。没有美咲的人生不存在', d:-6, s:2, r:'……嗯，这样就好' },
+    { t:'别说这种不吉利的话', d:4, s:0, r:'你根本没回答' },
+    { t:'人总有一天会死的', d:14, s:-4, r:'真冷…' } ] },
+  { q:'你出轨过吗？', honne:'此刻正跟你电话里出轨呢', opts:[
+    { t:'没有，也不会。只有美咲', d:-6, s:2, mem:'only', r:'……虽然没有证据，但我信你' },
+    { t:'没有吧，大概', d:4, s:0, r:'「大概」是什么意思？别这么含糊' },
+    { t:'男人不都是会出轨的生物吗', d:14, s:-4, r:'你倒是坦率' } ] },
+  { q:'我是不是很重？', honne:'很重。相当重', opts:[
+    { t:'不重。美咲的心情我全都接得住', d:-6, s:2, r:'……快哭了' },
+    { t:'偶尔吧', d:4, s:0, r:'「偶尔」啊…' },
+    { t:'既然知道重，就去改啊', d:14, s:-4, r:'……最低' } ] },
+  { q:'你没和别的女人聊 LINE 吧？', honne:'在聊啊，刚刚还在', opts:[
+    { t:'没有。下次给你看聊天记录', d:-6, s:2, mem:'history', r:'不用给看。…下次给我看' },
+    { t:'只是工作上的联系', d:4, s:0, r:'「工作上的女人」啊' },
+    { t:'别一条一条地审问我', d:14, s:-4, r:'「审问」啊…真可疑' } ] },
+  { q:'说「我爱你」', honne:'别强迫我说那种话', opts:[
+    { t:'我爱你，美咲', d:-6, s:2, r:'……嗯。我也是' },
+    { t:'在电话里说太难为情了', d:4, s:0, r:'「难为情」啊' },
+    { t:'行动比言语重要吧', d:14, s:-4, r:'你有不能说出口的理由' } ] },
+  { q:'…喂，你有想和我结婚的意思吗？', honne:'没有', opts:[
+    { t:'有。我打算一直和美咲在一起', d:-6, s:2, r:'……真的？…嗯，我明白了' },
+    { t:'以后的事以后再说', d:4, s:0, r:'逃了。…不过今天就先这样吧' },
+    { t:'结婚还考虑不了', d:14, s:-4, r:'……是吗' } ] },
+  { q:'把你手机的密码告诉我', honne:'绝对不行', opts:[
+    { t:'我告诉你。但美咲的也要告诉我', d:-6, s:2, mem:'pass', r:'…诶，我的…嗯，好吧' },
+    { t:'怎么突然问这个？', d:4, s:0, r:'你有不能回答的理由' },
+    { t:'不要。个人隐私还是存在的', d:14, s:-4, r:'「隐私」啊。我可没有' } ] },
+  { q:'我在你心里排第几？', honne:'圏外', opts:[
+    { t:'第 1。根本不用比', d:-6, s:2, r:'…秒答啊。…好开心' },
+    { t:'至少在前几名', d:4, s:0, r:'前几名是第几？不是第 1 吧' },
+    { t:'又不是要排名', d:14, s:-4, r:'逃了。也就是说不是第 1' } ] },
+  { q:'你还没跟前女友联系吧？', honne:'偶尔确认一下她还活着', opts:[
+    { t:'没有。联系方式也删了', d:-6, s:2, mem:'exDeleted', r:'…删了啊。…嗯，我相信你' },
+    { t:'她不会先来找我的', d:4, s:0, r:'来了你会回吗？问得可疑' },
+    { t:'生日的时候好歹会发一句', d:14, s:-4, r:'……你为什么还记得她生日' } ] },
+  { q:'你会装位置共享 app 吧？', honne:'那不就是监视吗', opts:[
+    { t:'好啊，只要美咲安心', d:-6, s:2, r:'…真的？那现在就装' },
+    { t:'很耗电的', d:4, s:0, r:'电池和我，哪个重要？' },
+    { t:'那就是监视', d:14, s:-4, r:'不是监视，是爱' } ] },
+  { q:'把除了我以外女人的联系方式全删了', honne:'那我工作都没法做了', opts:[
+    { t:'我删。工作的联系转到公司手机上', d:-6, s:2, r:'…你居然做到这种地步' },
+    { t:'工作上的人也有，不可能全删', d:4, s:0, r:'「工作上的」话女的也可以是吧' },
+    { t:'这样不太奇怪吗？', d:14, s:-4, r:'奇怪的是删不掉的你' } ] },
+  { q:'今天擦肩而过的女生，你看了几个？', honne:'没数。有几个挺可爱的', opts:[
+    { t:'除了美咲，长什么样都不记得', d:-6, s:2, r:'…那就好' },
+    { t:'没数啊', d:4, s:0, r:'「没数」就说明你在看' },
+    { t:'确实看了几个', d:14, s:-4, r:'你看了。…那双眼睛，以后只能看着我' } ] },
+  { q:'如果我说「分手」，你会挽留我吗？', honne:'说实话有点犹豫', opts:[
+    { t:'绝对挽留。就算下跪也要', d:-6, s:2, r:'…下跪，倒是想看看' },
+    { t:'看理由吧', d:4, s:0, r:'理由？还得我来给理由吗？' },
+    { t:'如果是美咲决定的，那也没办法', d:14, s:-4, r:'…这样啊。你不会挽留我' } ] },
+  { q:'你要是 1 小时不回我 LINE，我就哭，你知道吧？', honne:'正因为知道才可怕', opts:[
+    { t:'我知道啊。所以工作中也在厕所回你', d:-6, s:2, r:'…厕所？呵呵，原谅你' },
+    { t:'希望你明白我也有忙的时候', d:4, s:0, r:'我知道啊。知道了也会哭' },
+    { t:'1 小时就哭，太重了', d:14, s:-4, r:'你说我重？刚刚，你确实说了「重」' } ] },
+  { q:'我关注了你前女友的 ins，所以……', honne:'太可怕了', opts:[
+    { t:'是啊。我已经不看了，无所谓', d:-6, s:2, r:'…既然无所谓，那就好' },
+    { t:'诶，为什么？', d:4, s:0, r:'为了了解敌人' },
+    { t:'你在干什么，好可怕', d:14, s:-4, r:'可怕？你怕我吗' } ] },
+  { q:'为了我，你会辞掉工作吗？', honne:'当然不可能', opts:[
+    { t:'如果美咲是认真的，我会考虑。但我想为两个人的生活继续工作', d:-6, s:2, r:'…你会认真考虑' },
+    { t:'突然这么说也…', d:4, s:0, r:'没法立刻回答' },
+    { t:'当然不可能辞啊', d:14, s:-4, r:'「不可能」啊' } ] },
+  { q:'你声音从刚才就变远了。旁边有人吗？', honne:'猫', opts:[
+    { t:'没人。只听着美咲的声音', d:-6, s:2, r:'……我信你。就这一次' },
+    { t:'可能是耳机音质不好', d:4, s:0, r:'耳机倒是坏得挺合时宜' },
+    { t:'只是开着电视而已', d:14, s:-4, r:'一边跟我打电话一边看电视？' } ] },
+  { q:'我手写的信，你都留着吗？', honne:'抽屉里某处有', opts:[
+    { t:'全都留着。装进盒子里了', d:-6, s:2, r:'盒子…！下次给我看' },
+    { t:'大概留着吧', d:4, s:0, r:'「大概」？你的意思是可能扔了？' },
+    { t:'诶，我收到过信吗', d:14, s:-4, r:'……我可是写了 17 封' } ] },
+  { q:'我们的纪念日，下个是第几个月？', honne:'每个月都过，真的很累', opts:[
+    { t:'8 个月。这周五对吧', d:-6, s:2, r:'…答对了。你有好好数着' },
+    { t:'快到了吧', d:4, s:0, r:'「快到了」？几号？' },
+    { t:'纪念日每个月都要过吗？', d:14, s:-4, r:'要过。每个月都过' } ] },
+  { q:'把公司所有女同事的名字都告诉我', honne:'最可爱的是前台那个', opts:[
+    { t:'我记不住全名。说明我压根没兴趣', d:-6, s:2, r:'…这个答案可能满分' },
+    { t:'大概 5 个人吧。佐藤小姐和…', d:4, s:0, r:'佐藤小姐，记下了' },
+    { t:'为什么需要全名？', d:14, s:-4, r:'因为需要才问的' } ] },
+  { q:'今天中午和谁吃的？有照片吗？', honne:'财务部的女生', opts:[
+    { t:'一个人吃的。照片也有，发你', d:-6, s:2, r:'…真的是一个人。真棒' },
+    { t:'和同期的几个', d:4, s:0, r:'几个？女生有几个？' },
+    { t:'要报告到那种程度吗？', d:14, s:-4, r:'要。全都要' } ] },
+  { q:'你还在 ins 给女生的帖子点赞了呢', honne:'因为可爱', opts:[
+    { t:'只是手滑了，很快就取消了', d:-6, s:2, r:'…取消了就好' },
+    { t:'是朋友的', d:4, s:0, r:'「朋友」啊。什么样的朋友？' },
+    { t:'点个赞不是很正常吗', d:14, s:-4, r:'对我就不正常了' } ] },
+  { q:'挂之前别断，通话一直保持', honne:'不想让你听到我说梦话', opts:[
+    { t:'好啊。听着我的呼吸声也行', d:-6, s:2, r:'…呼吸声，我录下来' },
+    { t:'只要电够', d:4, s:0, r:'充电器，现在就插上' },
+    { t:'我好歹得睡吧', d:14, s:-4, r:'我的声音很吵吗' } ] },
+  { q:'你手机的壁纸现在是什么？', honne:'猫的图片', opts:[
+    { t:'美咲的照片。去年在海边的', d:-6, s:2, mem:'wallpaper', r:'…还是那张啊。我发新的给你' },
+    { t:'还是初始设置', d:4, s:0, r:'初始设置。比我还初始设置' },
+    { t:'猫的图片', d:14, s:-4, r:'输给猫了' } ] },
+  { q:'你会跟所有女friends断干净吗？', honne:'断不了', opts:[
+    { t:'能断。只要美咲不安，全都断', d:-6, s:2, r:'…不用断也没关系。不过你愿意说，我很开心' },
+    { t:'工作上的可能不行', d:4, s:0, r:'「工作上的」话女的也可以是吧' },
+    { t:'那样就太勉强了', d:14, s:-4, r:'女朋友比我多' } ] },
+  { q:'答应我，以后聚餐不去了', honne:'下周已经安排满了', opts:[
+    { t:'我答应。去的时候一定先跟你说', d:-6, s:2, r:'…会先说的话，那还行' },
+    { t:'公司的推不掉', d:4, s:0, r:'推不掉的聚餐不存在' },
+    { t:'还有人情往来', d:14, s:-4, r:'人情往来和我，哪个重要？' } ] },
+  { q:'你刚才对便利店店员笑了吧', honne:'只是营业性微笑', opts:[
+    { t:'没笑。只是想着美咲在傻笑', d:-6, s:2, r:'…虽然听着可怕，但原谅你' },
+    { t:'只是道了谢', d:4, s:0, r:'道谢需要那种笑容？' },
+    { t:'你在看？从哪儿看的？', d:14, s:-4, r:'一直在看' } ] },
+  { q:'除了我的声音，今天你听了几次女人的声音？', honne:'才不会数', opts:[
+    { t:'除了美咲的声音，耳朵里什么都没留下', d:-6, s:2, r:'…耳朵，挺好的' },
+    { t:'工作上会听到几次', d:4, s:0, r:'几次。录下来给我听' },
+    { t:'怎么会数呢', d:14, s:-4, r:'说明听到数都数不清' } ] },
+  { q:'备用钥匙什么时候给我？', honne:'给了你就会天天来', opts:[
+    { t:'明天给。已经做好一把了', d:-6, s:2, mem:'key', r:'…已经做好了？真喜欢你' },
+    { t:'改天吧', d:4, s:0, r:'「改天」，第几次了？' },
+    { t:'备用钥匙是不是还太早了？', d:14, s:-4, r:'早？已经 8 个月了' } ] },
+  { q:'前女友的照片，你手机里还没删？', honne:'云盘里还留着', opts:[
+    { t:'全删了。云盘也清空了', d:-6, s:2, mem:'cloud', r:'…连云盘都。好' },
+    { t:'我觉得大概没留', d:4, s:0, r:'「大概」？那现在一起看看' },
+    { t:'照片什么的，留着也没关系吧', d:14, s:-4, r:'一点也不' } ] },
+  { q:'要是住一起，你每天几点回来？', honne:'尽量晚', opts:[
+    { t:'准点冲回家，7 点。每天', d:-6, s:2, r:'…过了 7 点 5 分我就打电话' },
+    { t:'看加班吧', d:4, s:0, r:'加班少一点' },
+    { t:'让我自由地回来', d:14, s:-4, r:'自由。我在你身边你就不自由了' } ] },
+  { q:'你拉黑过我吗？', honne:'就一次', opts:[
+    { t:'没有。一次都没有', d:-6, s:2, r:'…一次都没有？真的？' },
+    { t:'有误按过', d:4, s:0, r:'误按了！？误按了！？' },
+    { t:'吵架的时候拉过一次', d:14, s:-4, r:'……说说那天的日期' } ] },
+  { q:'你会用和我一样的香水吗？', honne:'太甜了', opts:[
+    { t:'会用。有美咲的味道就安心', d:-6, s:2, r:'…好像变态。不过很开心' },
+    { t:'要是男生也能用的', d:4, s:0, r:'我的味道让你害羞吗' },
+    { t:'那个太甜了', d:14, s:-4, r:'我不喜欢甜的。也不喜欢我的' } ] },
+  { q:'昨天你的位置信息停了 30 分钟', honne:'关机了', opts:[
+    { t:'我在地下室。没信号而已，抱歉', d:-6, s:2, r:'地下室？…下次去地下室之前先说' },
+    { t:'可能是没电了', d:4, s:0, r:'断得真合时宜' },
+    { t:'你一直在看着吗？', d:14, s:-4, r:'在看啊。因为喜欢' } ] },
+  { q:'如果我跟别人交往，你怎么看？', honne:'松一口气', opts:[
+    { t:'受不了。都不敢想', d:-6, s:2, r:'…真的？那我倒想试试了' },
+    { t:'会觉得难过吧', d:4, s:0, r:'只是难过？' },
+    { t:'美咲幸福就好', d:14, s:-4, r:'那种温柔，我不需要' } ] },
+  { q:'就算转世，你还会和我交往吗？', honne:'至少来世要自由', opts:[
+    { t:'会交往。来世也会去找你', d:-6, s:2, r:'…说定了。要记住我来世' },
+    { t:'来世的事我不知道', d:4, s:0, r:'说不知道，就是还在犹豫' },
+    { t:'至少来世要自由', d:14, s:-4, r:'这一世，我也想要自由' } ] },
+  { q:'如果我辞职，你会养我吗？', honne:'反而是我想被你养', opts:[
+    { t:'我养。你就在家待着', d:-6, s:2, r:'…你真的会辞啊？' },
+    { t:'我们一起想想', d:4, s:0, r:'「一起想想」啊' },
+    { t:'还是自己工作比较好', d:14, s:-4, r:'真冷' } ] },
+  { q:'你跟别人说过我的坏话吗？', honne:'跟朋友商量过', opts:[
+    { t:'没有。只夸过你', d:-6, s:2, r:'…夸我什么？' },
+    { t:'好像是有过', d:4, s:0, r:'商量？商量什么？跟谁？' },
+    { t:'发发牢骚谁都会吧', d:14, s:-4, r:'牢骚。我成了牢骚的对象' } ] },
+  { q:'明天我能去你公司看看吗？', honne:'绝对别来', opts:[
+    { t:'好啊。中午一起吃饭', d:-6, s:2, r:'…真的去哦？' },
+    { t:'工作中没法陪你', d:4, s:0, r:'只是看一眼' },
+    { t:'真的别这么做', d:14, s:-4, r:'会有人不方便被看到的' } ] },
+  { q:'现在在跟谁聊 LINE，把屏幕给我看', honne:'看了就完了', opts:[
+    { t:'现在只跟美咲聊。截图发你', d:-6, s:2, mem:'screen', r:'…真的。只有我' },
+    { t:'在通话中，没法给你看', d:4, s:0, r:'真巧，通话中' },
+    { t:'不被信任了呢', d:14, s:-4, r:'信任是要看过才知道' } ] },
+  { q:'我能在你手臂上刻我的名字吗？', honne:'絶対嫌', opts:[
+    { t:'如果美咲能陪你一辈子，我会考虑', d:-6, s:2, r:'…我一辈子都在' },
+    { t:'我很怕痛', d:4, s:0, r:'痛和我，你更讨厌哪个？' },
+    { t:'那不行', d:14, s:-4, r:'你讨厌我的名字' } ] },
+  { q:'我发的长篇 LINE，你都认真读完了吗？', honne:'读到第 3 行就放弃了', opts:[
+    { t:'读了。读了 3 遍', d:-6, s:2, r:'3 遍…！哪里最打动你？' },
+    { t:'嗯，大致读了', d:4, s:0, r:'「大致」。最后一行呢？' },
+    { t:'太长了，才看到一半', d:14, s:-4, r:'才 2000 字而已' } ] },
+  { q:'我哭着给你打电话，你随时都会接吗？', honne:'睡着了就不行', opts:[
+    { t:'会接。随时，马上接', d:-6, s:2, r:'…那我每晚都打' },
+    { t:'醒着就会接', d:4, s:0, r:'睡着了也要醒' },
+    { t:'睡着了你不会知道', d:14, s:-4, r:'那我就一直打到你发现' } ] },
+  { q:'最了解我的人是谁？', honne:'大概是我妈', opts:[
+    { t:'我。…虽然还不够', d:-6, s:2, r:'不够的部分，我现在就教你' },
+    { t:'不是美咲自己吗？', d:4, s:0, r:'逃了' },
+    { t:'不是我妈吗？', d:14, s:-4, r:'……输给我妈了' } ] },
+  { q:'孩子的名字，已经定了吗？', honne:'都还没结婚呢', opts:[
+    { t:'想两个人一起定。把美咲喜欢的字放进去', d:-6, s:2, r:'…笨蛋。我要哭了' },
+    { t:'还太早了吧', d:4, s:0, r:'早？先定下来也是自由吧' },
+    { t:'不是还没结婚吗？', d:14, s:-4, r:'我说了「还没」' } ] },
+  { q:'如果我消失了，你会找我吗？', honne:'先说要去哪儿', opts:[
+    { t:'会找。找到为止', d:-6, s:2, r:'…那我试试藏起来' },
+    { t:'要好好联系我', d:4, s:0, r:'联系了，就不算消失' },
+    { t:'我又不是孩子', d:14, s:-4, r:'正因为不是孩子才可怕' } ] },
+  { q:'你前女友和我，谁更重？', honne:'美咲。压倒性地', opts:[
+    { t:'我从没觉得你重。美咲刚刚好', d:-6, s:2, r:'「刚刚好」…你这家伙，太狡猾' },
+    { t:'没法比', d:4, s:0, r:'是重到没法比的程度' },
+    { t:'…说实话，是美咲呢', d:14, s:-4, r:'说实话可不代表就没事了' } ] },
+];
+/* 最终关「我累了」：疲惫到极点正在发火。责备・试探・推开 */
+const Q_S3 = [
+  { q:'我和工作，哪个重要？', sweet:true, honne:'当然是工作啊', opts:[
+    { t:'美咲。工作只是为了和美咲一起生活而存在的手段', d:-6, s:2, r:'…真是，这种地方最…' },
+    { t:'不是能拿来比的', d:4, s:0, r:'刚才逃了啊' },
+    { t:'现在是工作忙的时候', d:14, s:-4, r:'哈…优先级已经定了啊' } ] },
+  { q:'前女友和我，谁更可爱？', sweet:true, honne:'前女友', opts:[
+    { t:'不能比。美咲最可爱', d:-6, s:2, r:'…刚才那句，有点开心' },
+    { t:'过去的事我不记得了', d:4, s:0, r:'不记得了啊。真方便' },
+    { t:'性格上还是前女友更温和', d:14, s:-4, r:'……你刚才说什么？' } ] },
+  { q:'刚才在想着我吗？', sweet:true, honne:'说实话，只想着睡觉', opts:[
+    { t:'想了。能听到你的声音真好', d:-6, s:2, r:'嘿嘿…我也是' },
+    { t:'在发呆', d:4, s:0, r:'「发呆」啊' },
+    { t:'在想睡觉的事', d:14, s:-4, r:'…睡眠比我重要？' } ] },
+  { q:'如果我胖了 5 公斤，你会怎样？', sweet:true, honne:'那我还是会嫌弃的', opts:[
+    { t:'一起运动吧。不管美咲怎样都是美咲', d:-6, s:2, r:'…嗯，我就喜欢你这方面' },
+    { t:'健康不就好了吗', d:4, s:0, r:'「健康」啊…那长相呢？' },
+    { t:'希望你变胖之前先说', d:14, s:-4, r:'胖了就是结束' } ] },
+  { q:'我的菜，说实话怎么样？', sweet:true, honne:'味道迷路', opts:[
+    { t:'好吃。上次那个炖菜，店里水平', d:-6, s:2, r:'…越来越有成就感了，已经' },
+    { t:'挺好吃的', d:4, s:0, r:'你知道「一般般」最伤人吗？' },
+    { t:'说实话，有时候味道偏淡', d:14, s:-4, r:'……再也不做了' } ] },
+  { q:'你会来我家见父母吗？', sweet:true, honne:'太沉重了', opts:[
+    { t:'我会去。虽然紧张，但为了美咲', d:-6, s:2, r:'…真的？我先跟我爸说' },
+    { t:'改天吧', d:4, s:0, r:'「改天」是什么时候？' },
+    { t:'是不是还太早了？', d:14, s:-4, r:'我在你心里就这点分量' } ] },
+  { q:'你声音很小。…是不是快睡着了？', sweet:true, honne:'快睡着了', opts:[
+    { t:'没有。我在好好听美咲说话', d:-6, s:2, r:'…真的？那下次我去' },
+    { t:'确实有点困', d:4, s:0, r:'你倒是坦率，不过…' },
+    { t:'说实话，接近极限了', d:14, s:-4, r:'极限啊。和我的这通电话' } ] },
+  { q:'知道现在几点吗？', sweet:true, honne:'不知道了。想睡了', opts:[
+    { t:'一点多了。跟美咲说话，时间一下就过去了', d:-6, s:2, r:'…呵呵，还帮我看时间' },
+    { t:'大概一点吧？', d:4, s:0, r:'「大概」啊。随口说的…' },
+    { t:'根本没看时间', d:14, s:-4, r:'连和我在一起的时间都不想数' } ] },
+  { q:'喂，为什么总是我在忍让？', honne:'我也在忍让', opts:[
+    { t:'抱歉。太依赖美咲了。我会好好改', d:-6, s:2, r:'…改什么？' },
+    { t:'不是双方都有份吗？', d:4, s:0, r:'「双方」？哪里体现了？' },
+    { t:'我忍让的程度也一样', d:14, s:-4, r:'……就是因为这样' } ] },
+  { q:'你之前说要改，改了什么？', honne:'什么都没改', opts:[
+    { t:'我保证当天就回你消息', d:-6, s:2, mem:'fix', r:'…哦。这样啊' },
+    { t:'我是打算改的', d:4, s:0, r:'「打算」啊。结果呢？' },
+    { t:'我说要改什么来着', d:14, s:-4, r:'我都不记得了' } ] },
+  { q:'和我交往，开心吗？', honne:'最近有点累', opts:[
+    { t:'开心。像今天这种日子也算', d:-6, s:2, r:'…「像今天这种」啊' },
+    { t:'也有开心的时候', d:4, s:0, r:'「的时候」啊' },
+    { t:'说实话，现在很难受', d:14, s:-4, r:'难受的是我' } ] },
+  { q:'是不是该分手了', honne:'也许吧', opts:[
+    { t:'我不想分手。我们好好谈谈', d:-6, s:2, r:'…谈啊，我们现在不就在谈' },
+    { t:'美咲想怎么做？', d:4, s:0, r:'别用问题回答问题' },
+    { t:'如果美咲真这么想', d:14, s:-4, r:'……真这么想，然后呢？' } ] },
+  { q:'知道今天我为什么生气吗？', honne:'不知道。每次都不知道', opts:[
+    { t:'我爽约了。真的对不起', d:-6, s:2, r:'…既然知道，为什么还迟到' },
+    { t:'…抱歉，我想让你告诉我', d:4, s:0, r:'不告诉我的话我不知道啊' },
+    { t:'诶，你在生气吗？', d:14, s:-4, r:'我看起来不像在生气？' } ] },
+  { q:'你的「对不起」，这已经是第几次了？', honne:'没数过', opts:[
+    { t:'没数过。但下次是最后一次', d:-6, s:2, r:'「最后」啊。我记着呢' },
+    { t:'…很多次', d:4, s:0, r:'你心里是有数的' },
+    { t:'我都道歉了还不行吗', d:14, s:-4, r:'你以为道个歉就完了' } ] },
+  { q:'我朋友说让我和你分手', honne:'你朋友说得对', opts:[
+    { t:'被这么说也没办法。但我会努力让你相信我', d:-6, s:2, r:'…努力啊' },
+    { t:'朋友不重要的吧？', d:4, s:0, r:'很重要。那是我的朋友' },
+    { t:'我本来就觉得和那个朋友不合适', d:14, s:-4, r:'说我朋友的坏话？' } ] },
+  { q:'你刚才叹气了吧', honne:'叹了', opts:[
+    { t:'是打哈欠。跟美咲聊完放松下来就打了', d:-6, s:2, mem:'yawn', r:'…「放松」啊' },
+    { t:'我没叹气', d:4, s:0, r:'叹了。我听见了' },
+    { t:'是叹了，不过只是累了', d:14, s:-4, r:'我也一样累' } ] },
+  { q:'前几天我哭了，你发现了吗？', honne:'发现了，但嫌麻烦', opts:[
+    { t:'发现了。却没能开口跟你说话，抱歉', d:-6, s:2, r:'…既然发现了，就该说句话啊' },
+    { t:'诶，我哭了吗？', d:4, s:0, r:'…你根本没发现' },
+    { t:'你以为哭一下就完了？', d:14, s:-4, r:'……最低' } ] },
+  { q:'那天你为什么没接电话？', honne:'不想接', opts:[
+    { t:'在睡觉。不过这是借口，抱歉', d:-6, s:2, r:'…既然知道是借口，那就行' },
+    { t:'哪一天？', d:4, s:0, r:'有好几次，我分不清' },
+    { t:'有时候是没法接的', d:14, s:-4, r:'没法接和不接是两回事' } ] },
+  { q:'下次再这样，你打算怎么办？', honne:'大概还会', opts:[
+    { t:'不会。如果我违背了，美咲说什么我都听', d:-6, s:2, mem:'never', r:'…「什么都」，记住了哦' },
+    { t:'我会注意', d:4, s:0, r:'「会注意」啊。每次都听' },
+    { t:'到时候再说', d:14, s:-4, r:'到那时候，我已经不在了' } ] },
+  { q:'你觉得我很麻烦吧', honne:'麻烦的最强等级', opts:[
+    { t:'没有。就算麻烦我也喜欢美咲', d:-6, s:2, r:'…你说了「就算麻烦」' },
+    { t:'偶尔吧，有一点点', d:4, s:0, r:'「一点点」啊' },
+    { t:'今天确实有点这么想', d:14, s:-4, r:'…真坦率。偏偏在最糟的时候' } ] },
+  { q:'你每次都这样。有点麻烦就沉默', honne:'沉默比较快', opts:[
+    { t:'抱歉。我沉默了。我会好好说出来', d:-6, s:2, r:'…那就现在说' },
+    { t:'我没沉默，只是在想', d:4, s:0, r:'想的时间太长了' },
+    { t:'说什么你都生气', d:14, s:-4, r:'是谁惹你生气了？' } ] },
+  { q:'你知道今天我等了多久吗？', honne:'不知道', opts:[
+    { t:'知道。我一直握着手机。抱歉', d:-6, s:2, r:'…既然知道，就该早点' },
+    { t:'抱歉，大概几小时？', d:4, s:0, r:'这不是时间的问题' },
+    { t:'我又没说让你等', d:14, s:-4, r:'……不说的话我就只能干等？' } ] },
+  { q:'是不是不该再抱期待了？', honne:'那样更轻松', opts:[
+    { t:'别放弃。我想回应你的期待', d:-6, s:2, r:'…先回应了再说' },
+    { t:'适度一点不是挺好的吗？', d:4, s:0, r:'「适度」啊' },
+    { t:'那样我们双方都轻松些', d:14, s:-4, r:'轻松啊。我想要轻松的关系' } ] },
+  { q:'我说的话，你有没有认真听到最后？', honne:'总是听到一半就睡了', opts:[
+    { t:'我觉得很少。今天我会听到最后', d:-6, s:2, r:'…那可要很久哦' },
+    { t:'我是打算听的', d:4, s:0, r:'「打算」啊' },
+    { t:'话本来就长啊', d:14, s:-4, r:'……长是谁的错？' } ] },
+  { q:'和我分手后，你马上就会找下一个女友吧', honne:'下一个希望是更温和的女孩', opts:[
+    { t:'不会找。我觉得自己站不起来', d:-6, s:2, r:'…既然站不起来，那就别放手' },
+    { t:'我没想那种事', d:4, s:0, r:'没想的话，为什么不否认？' },
+    { t:'会不会找是不确定', d:14, s:-4, r:'「不确定」啊。已经有目标了？' } ] },
+  { q:'我要一直保持这种心情到什么时候？', honne:'你那边想办法', opts:[
+    { t:'今天就结束。我会好好面对', d:-6, s:2, r:'…「今天」，记住了' },
+    { t:'时间会解决的', d:4, s:0, r:'别推给时间' },
+    { t:'这话问我也没用', d:14, s:-4, r:'除了我，你还想问谁' } ] },
+  { q:'你最后一次说「喜欢」，是什么时候？', honne:'也许从交往那天起就没说过', opts:[
+    { t:'…上周。次数太少了。我喜欢你', d:-6, s:2, r:'现在说也没用…但请再说一次' },
+    { t:'我觉得最近说过', d:4, s:0, r:'「我觉得」啊' },
+    { t:'不用说出来你也该懂吧', d:14, s:-4, r:'就是因为不懂才问的' } ] },
+  { q:'就算没有我，你也能过得很好吧', honne:'平気', opts:[
+    { t:'不好。只是装作能过得很好', d:-6, s:2, r:'…别装了' },
+    { t:'我过得不好', d:4, s:0, r:'「但是」是什么意思' },
+    { t:'嗯，日子还是能过的', d:14, s:-4, r:'……日子啊' } ] },
+  { q:'上次吵架，还没完呢', honne:'我以为已经结束了', opts:[
+    { t:'我知道。我想好好道歉', d:-6, s:2, r:'…道完歉就结束了吗' },
+    { t:'诶，还一直在闹吗？', d:4, s:0, r:'一直在。一直都' },
+    { t:'早就过去的事了吧', d:14, s:-4, r:'只是在你那儿过去了' } ] },
+  { q:'去年我生日，你做了什么还记得吗？', honne:'好像什么都没做', opts:[
+    { t:'…做得不够好。今年补上', d:-6, s:2, r:'你还记得啊。…补上吧' },
+    { t:'我们去吃饭了吧？', d:4, s:0, r:'去了，但那是我请的' },
+    { t:'我做过什么吗', d:14, s:-4, r:'……什么都没做' } ] },
+  { q:'要说「累了」的人其实是我', honne:'我也累了', opts:[
+    { t:'抱歉。今天我会把美咲的话全听完', d:-6, s:2, r:'…全部？那要说到天亮' },
+    { t:'我们两个都累了', d:4, s:0, r:'别用「两个都」糊弄过去' },
+    { t:'我也累啊', d:14, s:-4, r:'……我知道。所以才说' } ] },
+  { q:'如果我没发 LINE，你主动找过我吗？', honne:'我以为有些日子不用发', opts:[
+    { t:'很少。从明天早上起我先发', d:-6, s:2, mem:'morning', r:'…早上啊。7 点等着' },
+    { t:'偶尔也发', d:4, s:0, r:'要不要看看「偶尔」的记录' },
+    { t:'因为总是美咲先发', d:14, s:-4, r:'我不发的话就是 0' } ] },
+  { q:'说实话。已经没感觉了吗？', honne:'有一点', opts:[
+    { t:'没冷。冷了的话我不会这个点还醒着', d:-6, s:2, r:'…原来醒着的理由是那个' },
+    { t:'没有冷', d:4, s:0, r:'怎么突然这么见外了？' },
+    { t:'……有一点', d:14, s:-4, r:'……「有一点」啊' } ] },
+  { q:'在朋友面前，你对我很敷衍吧', honne:'是害羞', opts:[
+    { t:'我是害羞。但还是伤到你了，抱歉', d:-6, s:2, r:'…是害羞啊？…下次好好来' },
+    { t:'我不是故意的', d:4, s:0, r:'问题不在意图' },
+    { t:'什么时候的事？', d:14, s:-4, r:'我都不记得了' } ] },
+  { q:'我在忍让的事，能说出一件吗？', honne:'一件也说不出', opts:[
+    { t:'等你的消息。还有明明想见你却在忍着', d:-6, s:2, r:'…不止一件，但你说得对' },
+    { t:'…抱歉，我还没真正懂', d:4, s:0, r:'我在努力理解' },
+    { t:'我哪里在忍让？', d:14, s:-4, r:'看起来完全不像' } ] },
+  { q:'你以为道歉我就会原谅你吧', honne:'这次你也打算这样混过去', opts:[
+    { t:'没有。直到被原谅，我会用行动证明', d:-6, s:2, r:'…我会看着你的行动' },
+    { t:'我是希望你原谅我', d:4, s:0, r:'「希望」是自由的' },
+    { t:'你以前不是都原谅我了吗', d:14, s:-4, r:'……所以我才累了' } ] },
+  { q:'我朋友的名字，能说一个吗？', honne:'说不出来', opts:[
+    { t:'小优啊。之前给我蛋糕的那个', d:-6, s:2, r:'…你还记得啊' },
+    { t:'那个，那个高个子女孩…', d:4, s:0, r:'我是在问名字' },
+    { t:'我们见过吗？', d:14, s:-4, r:'见过 3 次' } ] },
+  { q:'你真的在看我吗？', honne:'隔着电话能看什么', opts:[
+    { t:'在看你。今天你的声音有点哑', d:-6, s:2, r:'…你怎么知道' },
+    { t:'我是打算看的', d:4, s:0, r:'「打算」，今天第几次了？' },
+    { t:'电话里又看不见', d:14, s:-4, r:'我不是那个意思' } ] },
+  { q:'你在等我跟你说「分手」吗？', honne:'有一点', opts:[
+    { t:'没有。被说了很困扰', d:-6, s:2, r:'就只是「困扰」？' },
+    { t:'怎么可能', d:4, s:0, r:'…你停顿了一下' },
+    { t:'…虽然不是那样', d:14, s:-4, r:'说下去，「但是」后面是什么' } ] },
+  { q:'最后一次约会计划是谁定的？', honne:'美咲', opts:[
+    { t:'美咲。下次全由我来安排', d:-6, s:2, mem:'plan3', r:'…「全部」啊。我不抱期待地等着' },
+    { t:'不是说好两个人一起定吗？', d:4, s:0, r:'定的是我。你只会说「好啊」' },
+    { t:'美咲你比较熟吧', d:14, s:-4, r:'变熟还不是因为你' } ] },
+  { q:'你知道我今天发了多少条 LINE 吗？', honne:'我把通知静音了', opts:[
+    { t:'12 条。都看了却没能回，抱歉', d:-6, s:2, r:'…你还数了。倒是回我啊' },
+    { t:'来了好几条吧', d:4, s:0, r:'好几条。是 12 条' },
+    { t:'因为我把通知关了', d:14, s:-4, r:'关掉的是「我的」' } ] },
+  { q:'喂，为什么和我交往？', honne:'顺其自然', opts:[
+    { t:'因为和你聊天最开心。现在也是', d:-6, s:2, r:'…现在也是？今天也是？' },
+    { t:'因为我喜欢你', d:4, s:0, r:'「曾经」，过去式' },
+    { t:'就算你问为什么也…', d:14, s:-4, r:'我也答不出来' } ] },
+  { q:'你的「没事吧」，一次都不算没事吧', honne:'确实', opts:[
+    { t:'…没有。所以这次要真的做到', d:-6, s:2, r:'…只要不只是嘴上说说就好' },
+    { t:'这次没事', d:4, s:0, r:'「这次」这话我也听够了' },
+    { t:'也有没事的时候吧', d:14, s:-4, r:'什么时候？说来看看' } ] },
+  { q:'就算被觉得沉重我也说了。我很寂寞', honne:'我知道', opts:[
+    { t:'谢谢你告诉我。我也很寂寞', d:-6, s:2, r:'…真的？…笨蛋' },
+    { t:'嗯，抱歉', d:4, s:0, r:'不是「抱歉」' },
+    { t:'明明每天都打电话？', d:14, s:-4, r:'就算通着电话也寂寞' } ] },
+  { q:'上次通话我说的那些话，还记得吗？', honne:'什么都不记得', opts:[
+    { t:'我说「想再见你一点」。所以把周末空出来了', d:-6, s:2, mem:'weekend', r:'…空出来了？…你好狡猾' },
+    { t:'呃，是工作的事吧', d:4, s:0, r:'不是' },
+    { t:'抱歉，指哪件？', d:14, s:-4, r:'「哪件」到这种程度，你是根本没在听' } ] },
+  { q:'你真的重视我吗？', honne:'算是重视', opts:[
+    { t:'重视。不足的地方我会改', d:-6, s:2, r:'…你知道哪里不足' },
+    { t:'我是打算重视你的', d:4, s:0, r:'「打算」啊' },
+    { t:'「算是」啊', d:14, s:-4, r:'你以为「算是」就能打发？' } ] },
+  { q:'「喜欢」，你能看着我的眼睛说吗？', honne:'因为是打电话', opts:[
+    { t:'能。明天见面时说', d:-6, s:2, mem:'eyes', r:'…明天，要好好看着我的眼睛' },
+    { t:'打电话所以做不到', d:4, s:0, r:'你这种逃避方式挺熟练的' },
+    { t:'为什么要怀疑？', d:14, s:-4, r:'你做过会让人怀疑的事吧' } ] },
+  { q:'你知道我最后一次笑是什么时候吗？', honne:'跟我在一起的时候从没见过', opts:[
+    { t:'…不知道。那就是答案吧。抱歉', d:-6, s:2, r:'…你明明知道' },
+    { t:'上次看电影的时候？', d:4, s:0, r:'那个是营业笑' },
+    { t:'今天也没笑吧', d:14, s:-4, r:'没笑。一直都没有' } ] },
+  { q:'现在还在做别的吗？', honne:'打游戏', opts:[
+    { t:'什么也没做。只听美咲说话', d:-6, s:2, r:'…真的？没声音吗？' },
+    { t:'只是在准备睡觉', d:4, s:0, r:'准备睡觉。在我说到一半的时候' },
+    { t:'玩了一会儿游戏', d:14, s:-4, r:'……在通话的时候？' } ] },
+  { q:'再信我一次，可以吗？', honne:'别抱期待', opts:[
+    { t:'相信我。这次绝不背叛', d:-6, s:2, r:'…这是最后一次了哦' },
+    { t:'嗯，希望你相信我', d:4, s:0, r:'「希望」啊' },
+    { t:'信不信由美咲决定', d:14, s:-4, r:'…决定了。…还在犹豫' } ] },
+];
+/* 每个关卡的问题池完全不同。与 STAGES 顺序一致 */
+const POOLS = [Q_S1, Q_S2, Q_S3];
+const QUESTIONS = Q_S1.concat(Q_S2, Q_S3);
+/* 追问：记着刚才的「承诺」，隔几题后回头质问（选了带 mem 的答案时触发） */
+const FOLLOWUPS = {
+  photo: { q:'……果然，把刚才聚餐的照片发来', honne:'没拍。随口说的', followup:true, opts:[
+    { t:'刚发了。就是只有男生的那张', d:-8, s:2, r:'…真是全是男的。呵呵，抱歉怀疑你' },
+    { t:'诶，我不是说不用发吗', d:10, s:0, r:'说了，但你没发是有理由的吧？' },
+    { t:'……啊，我没拍照', d:20, s:-4, r:'啥？那刚才说的「要不要发照片」是怎么回事？' } ] },
+  exDeleted: { q:'联系方式你删了吧。…那前女友的生日，你也不记得了？', honne:'3月14日', followup:true, opts:[
+    { t:'不记得了。真的已经没关系了', d:-8, s:2, r:'…那就好。这样就对了' },
+    { t:'生日这种事我一开始就无所谓', d:8, s:0, r:'「一开始」啊。可我们交往过啊？' },
+    { t:'呃，我记得是 3 月…啊', d:20, s:-4, r:'……都删了，却还记得啊' } ] },
+  surprise: { q:'刚才说的生日惊喜是什么？给点提示', honne:'什么都没想', followup:true, opts:[
+    { t:'说了就不算惊喜了。你就等着吧', d:-8, s:2, r:'…好狡猾。…那我期待着' },
+    { t:'嗯…蛋糕之类的？', d:10, s:0, r:'「之类的」。你还没想吧' },
+    { t:'那个…是随口说的', d:20, s:-4, r:'「随口」。我的生日就随口了？' } ] },
+  savedPhoto: { q:'你说你存了那张照片，我穿的是什么？', honne:'没存', followup:true, opts:[
+    { t:'比起衣服，我一直在看脸', d:-8, s:2, r:'…笨蛋。…算你对' },
+    { t:'呃…偏白的那件？', d:12, s:0, r:'…是黑的' },
+    { t:'抱歉，其实我还没认真看', d:20, s:-4, r:'你刚才可是说存了' } ] },
+  plan: { q:'明天的事你已经定好了吧？几点、去哪儿？', honne:'什么都没定', followup:true, opts:[
+    { t:'10 点车站前。剩下的到了再期待', d:-8, s:2, r:'…定得真清楚。真棒' },
+    { t:'去美咲想去的地方就好', d:10, s:0, r:'说「已经定了」的人是谁？' },
+    { t:'…起来了就联系你', d:20, s:-4, r:'起来了？你不是挺期待的吗？' } ] },
+  pass: { q:'你说过会告诉我密码吧。那现在说', honne:'不可能告诉你', followup:true, opts:[
+    { t:'美咲的生日。…我在交往那天改的', d:-8, s:2, r:'…诶，真的？…你好狡猾' },
+    { t:'明天当面给你看', d:8, s:0, r:'现在不能说' },
+    { t:'…太困了想不起来', d:20, s:-4, r:'有会忘记自己密码的人吗？' } ] },
+  only: { q:'你说过「只有美咲」吧。…那刚才响的通知是谁的？', honne:'交友 app 的通知', followup:true, opts:[
+    { t:'是游戏通知。太吵了，刚才把 app 卸了', d:-8, s:2, r:'…卸了啊。不用做到这种地步的。…不过很开心' },
+    { t:'根本没响过通知', d:10, s:0, r:'响了。我耳朵很灵的' },
+    { t:'…啊，那是公司后辈的孩子', d:20, s:-4, r:'「孩子」啊。是女生呢' } ] },
+  history: { q:'你说过要给我看聊天记录吧。会话列表最上面是谁？', honne:'不认识的女人', followup:true, opts:[
+    { t:'美咲。一直都在最上面', d:-8, s:2, r:'…呵呵，你知道的' },
+    { t:'大概是官方账号吧', d:8, s:0, r:'「大概」。你看了就知道了' },
+    { t:'…最上面那个，有点不方便给你看', d:20, s:-4, r:'可是你说了要给看？' } ] },
+  fix: { q:'你说过当天就回的。那今天傍晚的 LINE，为什么到晚上还没回？', honne:'在睡觉', followup:true, opts:[
+    { t:'在开会。开完马上就回了…不过还是晚了，抱歉', d:-8, s:2, r:'…能好好道歉就行' },
+    { t:'晚上也是当天啊', d:10, s:0, r:'屁理屈' },
+    { t:'…咦，我没回吗', d:20, s:-4, r:'说完「会回」紧接着就这样' } ] },
+  never: { q:'你说过「什么都听」吧。那现在把手机里女人的联系方式全删了', honne:'不要', followup:true, opts:[
+    { t:'删了。现在全删了', d:-8, s:2, r:'…你真删了啊' },
+    { t:'现在半夜，明天吧', d:10, s:0, r:'你可是说了什么都听' },
+    { t:'不是那个意思…', d:20, s:-4, r:'那是什么意思？' } ] },
+  yawn: { q:'你说过「放心打哈欠」吧。…那现在还困吗？', honne:'限界', followup:true, opts:[
+    { t:'困是有点困，但美咲的话我会听到最后', d:-8, s:2, r:'…听到最后啊。那我听着' },
+    { t:'就一点点', d:8, s:0, r:'「一点点」啊' },
+    { t:'说实话我已经想睡了', d:20, s:-4, r:'不是放心了，是听腻了' } ] },
+  mug: { q:'情侣马克杯，你决定去哪家店看了吗？', honne:'马克杯的话我家有 5 个', followup:true, opts:[
+    { t:'车站大楼的杂货店。已经有美咲会喜欢的款了', d:-8, s:2, r:'…连目标都挑好了？真贴心' },
+    { t:'美咲喜欢的地方就好', d:10, s:0, r:'说「想在家用」的是你那边' },
+    { t:'…我们说过马克杯的事吗', d:20, s:-4, r:'说过啊。就前不久' } ] },
+  letter: { q:'你说过要写信给我吧。开头写什么？', honne:'还没想什么', followup:true, opts:[
+    { t:'「致美咲：谢谢你来到这个世界上」', d:-8, s:2, r:'…听你念出来我快哭了' },
+    { t:'那是当天才揭晓的惊喜', d:8, s:0, r:'…你还没想吧' },
+    { t:'诶，你真要写吗？', d:20, s:-4, r:'你自己说的要写' } ] },
+  care: { q:'你说过会来照顾我吧。果冻带什么味的？', honne:'什么都行', followup:true, opts:[
+    { t:'桃味。就是刚才说的那个', d:-8, s:2, r:'…你听得很仔细。真棒' },
+    { t:'橘子之类的？', d:10, s:0, r:'刚才可是说了桃味哦' },
+    { t:'我们说过果冻的事吗？', d:20, s:-4, r:'…说过啊。你根本没在听' } ] },
+  key: { q:'备用钥匙你已经做好了吧？放在哪儿了？', honne:'没做', followup:true, opts:[
+    { t:'钱包的零钱袋。为了明天能马上给你', d:-8, s:2, r:'…零钱袋。挺真实的。我相信' },
+    { t:'放在家里某个地方', d:10, s:0, r:'「某个地方」啊。你根本没做吧' },
+    { t:'…啊，那我明天去配', d:20, s:-4, r:'可是你说过已经做好了？' } ] },
+  cloud: { q:'云盘也清空了吧。那现在容量还剩多少？', honne:'我根本不会用云盘', followup:true, opts:[
+    { t:'基本是空的。要我发截图吗？', d:-8, s:2, r:'…不用了。我相信' },
+    { t:'我没仔细看，不过应该还有空间', d:10, s:0, r:'「应该」啊' },
+    { t:'我从没在意过容量', d:20, s:-4, r:'清空的人反而不在意容量？' } ] },
+  screen: { q:'你刚才说的截图，我还没收到', honne:'不打算发', followup:true, opts:[
+    { t:'刚发了。就是只有美咲的那张', d:-8, s:2, r:'…真的。只有我' },
+    { t:'可能是信号不好', d:10, s:0, r:'可电话不是通着吗？' },
+    { t:'待会儿再发行吗？', d:20, s:-4, r:'待会儿删完再发' } ] },
+  wallpaper: { q:'壁纸是我去年在海边的样子。我穿的是什么颜色的泳衣？', honne:'壁纸其实是猫', followup:true, opts:[
+    { t:'浅蓝色。戴着草帽', d:-8, s:2, r:'…你真的每天都在看啊' },
+    { t:'我记得是亮色系的', d:10, s:0, r:'「记得」啊' },
+    { t:'…白？', d:20, s:-4, r:'明明是壁纸，你竟然不知道' } ] },
+  morning: { q:'你说过早上由我先发。几点？发什么？', honne:'起来了就发', followup:true, opts:[
+    { t:'7 点。「早安，今天也喜欢你」', d:-8, s:2, r:'…一大早就这样太肉麻了，但请发' },
+    { t:'一醒就发', d:10, s:0, r:'「一醒」啊。那都中午了' },
+    { t:'…什么时候都行不好吗？', d:20, s:-4, r:'什么时候都行的话，那就不用发了吧' } ] },
+  weekend: { q:'你说过把周末空出来了。星期六定好做什么了吗？', honne:'睡觉', followup:true, opts:[
+    { t:'下午看电影。晚上吃美咲喜欢的烤串', d:-8, s:2, r:'…你还记得烤串' },
+    { t:'做美咲想做的就好', d:10, s:0, r:'又变成我决定了' },
+    { t:'星期六我想睡个懒觉', d:20, s:-4, r:'空出周末，是为了睡觉？' } ] },
+  plan3: { q:'你说过下次约会全由你安排。先去哪儿？', honne:'没计划', followup:true, opts:[
+    { t:'海边的水族馆。回程看夜景', d:-8, s:2, r:'…安排得挺周全' },
+    { t:'有想去的地方吗？', d:10, s:0, r:'说「全由我安排」的人是谁？' },
+    { t:'必须现在决定吗？', d:20, s:-4, r:'现在不定的话，一辈子都定不了' } ] },
+  eyes: { q:'你说过明天见面说。那几点、在哪见？', honne:'没打算见', followup:true, opts:[
+    { t:'12 点车站检票口。迟到就罚游戏', d:-8, s:2, r:'…罚游戏，我想想' },
+    { t:'按美咲的时间来', d:10, s:0, r:'明明是你自己说的，全推给我' },
+    { t:'明天要上班…', d:20, s:-4, r:'你刚才可是说了「明天见面说」' } ] },
+};
+/* 最终关专属的地雷题：无论选哪个答案都会涨不信任感 */
+const TRAPS = [
+  { q:'再详细讲讲你前女友的事', honne:'不想说', trap:true, opts:[
+    { t:'听说她最近过得挺好……', d:16, s:-2, r:'哦，你还在联系她啊' },
+    { t:'不记得了。真的什么都不记得', d:10, s:0, r:'不可能不记得吧，你们交往过啊' },
+    { t:'我不想聊那件事', d:12, s:-2, r:'藏着不说，就说明还有没放下的人吧' } ] },
+  { q:'我和前女友同时溺水，你先救谁？', honne:'因为不会游泳所以不行', trap:true, opts:[
+    { t:'当然是美咲', d:8, s:2, r:'……为什么刚才顿了一下？' },
+    { t:'两个都救', d:12, s:0, r:'贪心。看看现实吧' },
+    { t:'前女友应该会游泳吧……', d:22, s:-4, r:'你倒是知道她会不会游泳啊' } ] },
+  { q:'用数字评价我。多少分？', honne:'嫌麻烦', trap:true, opts:[
+    { t:'100点', d:8, s:2, r:'越说满分的人越可疑' },
+    { t:'根本没法打分', d:10, s:0, r:'没法打分，也就是说 0 分？' },
+    { t:'大概 85 分', d:14, s:-2, r:'剩下 15 分扣在哪？说来看看' } ] },
+];
+/* 最终关：即使答对了她也会这样回应（只用于反应仍旧甜蜜的旧题 sweet:true） */
+const RAGE_GOOD_REACTS = [
+  '……哼，挺好嘛。……怎么就今天这么温柔？可疑',
+  '……你这话，是不是对谁都这么说？',
+  '……喂。说这种话太狡猾了。……再多说点',
+  '……想相信，但今天的你，总觉得哪里不对',
+  '……嗯。……嗯，那下次也要好好回答',
+];
+const AIZUCHI = [
+  { line:'今天啊，公司前辈当着我后辈的面只教训我…那绝对是讨厌我吧？喂？', zone:[0.52, 0.74] },
+  { line:'你知道吗，听说朋友的男朋友出轨了…男人为什么都会那样呢。…喂，在听吗？', zone:[0.45, 0.65] },
+  { line:'啊，对了说起来。前阵子在车站遇到小学同学，完全没变呢…', zone:[0.58, 0.78] },
+  { line:'我呀，只跟你说得出…其实今天工作上挺受打击的…', zone:[0.40, 0.58] },
+  { line:'喂，说说明天的事，我从早上就一直想见你…', zone:[0.50, 0.70] },
+  { line:'话说，你之前提过的那家店，改天一起去吧…那是认真的哦？', zone:[0.48, 0.68] },
+];
+const ENDINGS = {
+  clear:   { icon:'🌙', name:'结局「晚安」', title:'「……你可以睡了」', sub:'你撑过了全部问题。她心满意足，终于放你去睡了。' },
+  sleep:   { icon:'💤', name:'结局「睡着暴露」', title:'「……你在睡吧。我都听见你打呼了」', sub:'到极限了。寂静之后，远处传来电话挂断的声音。' },
+  breakup: { icon:'💔', name:'结局「算了，分手」', title:'「算了。我们分手」', sub:'不信任感突破了极限。明早的电话，将从道歉开始。' },
+  honne:   { icon:'🗯️', name:'结局「真心话漏出」', title:'不该说的话，说出口了。', sub:'困意会解开人类真心话的锁。' },
+  herSleep:{ icon:'😪', name:'结局「她先睡着了」', title:'「……呼……呼……」', sub:'在几乎为零的不信任感带来的安心中，反而是她先睡着了。（条件：连续经历 5 次以上撒娇模式，且不信任感 5 以下时通关全部问题）' },
+  brink:   { icon:'🫠', name:'结局「意识边界线」', title:'「……你可以睡了」「……」', sub:'困意超过 90 仍撑到了最后。有没有说出「晚安」，你已经不记得了。（通关条件：困意 90 以上时通关全部问题）' },
+  slapped: { icon:'👋', name:'结局「刚才那声音是什么？」', title:'「刚才那声音是什么？……你和谁在一起？」', sub:'拍脸颊的那声脆响，成了致命一击。' },
+};
+const CLEAR_KINDS = ['clear', 'herSleep', 'brink'];
+/* 根据通关内容和结束原因来区分结局 */
+function finalEnding(st, kind, cause){
+  if (kind === 'clear'){
+    if (st.susp <= 5 && st.maxStreak >= 5) return 'herSleep';
+    if (st.sleep >= 90) return 'brink';
+  }
+  if (kind === 'breakup' && cause === 'slap') return 'slapped';
+  return kind;
+}
+/* 称号：用一句话概括这局的特征（显示在结果画面・分享图上） */
+function titleOf(st, kind, reached){
+  const used = st.slapMax - st.slapsLeft;
+  if (CLEAR_KINDS.includes(kind)){
+    if (st.rage) return '修罗场生还者';
+    if (kind === 'herSleep') return '助眠大师';
+    if (st.fuFail === 0 && st.fuPass >= 2) return '一贯性之鬼';
+    if (st.azMiss === 0 && st.azHit >= 3) return '附和达人';
+    if (used === 0) return '零挨打通关者';
+    if (kind === 'brink') return '走钢丝大师';
+    return '模范男友';
+  }
+  if (kind === 'honne') return reached <= 3 ? '开场就说真心话' : '过于老实的男友';
+  if (kind === 'slapped') return '自爆型巴掌';
+  if (kind === 'breakup'){
+    if (st.fuFail >= 1) return '被指出矛盾的男人';
+    if (st.badCount >= 5) return '火上浇油的天才';
+    return '措辞迷路的家伙';
+  }
+  if (reached <= 5) return '秒睡的男人';
+  if (st.maxStreak >= 6) return '被哄到睡着';
+  return '败给睡魔';
+}
+/* 真心话图鉴的对象：全部问题（普通・地雷・追问） */
+function honneGroups(){
+  return STAGES.map((sd, i) => ({ name: (sd.rage ? '最终关' : '关卡' + (i + 1)) + '「' + sd.short + '」', qs: POOLS[i].concat(sd.rage ? TRAPS : []) }))
+    .concat([{ name: '🔁 追问', qs: Object.keys(FOLLOWUPS).map(k => FOLLOWUPS[k]) }]);
+}
+function allHonneQuestions(){ return honneGroups().reduce((a, g) => a.concat(g.qs), []); }
+function clamp100(v){ return Math.max(0, Math.min(100, v)); }
+function shuffled(arr, rng){
+  const a = arr.slice();
+  const r = rng || Math.random;
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(r() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function drawQuestions(stageIdx, rng){
+  const sd = STAGES[stageIdx];
+  /* 最终关每次必定混入 trapCount 道地雷题（即使题池很大也维持地雷频率） */
+  const nTrap = sd.rage ? (sd.trapCount || 0) : 0;
+  const picked = shuffled(POOLS[stageIdx], rng).slice(0, sd.totalQ - nTrap).concat(shuffled(TRAPS, rng).slice(0, nTrap));
+  return shuffled(picked, rng);
+}
+function newState(stageIdx, qs){
+  const sd = STAGES[stageIdx];
+  return { stage: stageIdx, qs: qs, sleep: 0, susp: sd.suspStart, qi: 0,
+    slapsLeft: sd.slapMax, fatalLine: null, end: null, aizuchiDone: 0,
+    tick: sd.tick, slowSec: sd.slowSec, slowPenalty: sd.slowPenalty, honneAt: sd.honneAt,
+    creep: sd.creep, rage: sd.rage, totalQ: sd.totalQ, azBase: sd.azBase, azWidthMul: sd.azWidthMul,
+    aizuchiAfter: sd.aizuchiAfter,
+    accelDiv: sd.accelDiv, rampDiv: sd.rampDiv, waveStart: sd.waveStart, waveCycle: sd.waveCycle,
+    waveDur: sd.waveDur, waveMul: sd.waveMul, accelGrace: sd.accelGrace,
+    comboSleep: sd.comboSleep, comboMax: sd.comboMax, streak: 0, maxStreak: 0,
+    fuLeft: sd.fuMax, fuGap: 3, mems: [], fuPass: 0, fuFail: 0,
+    slapMax: sd.slapMax, azHit: 0, azMiss: 0, goodCount: 0, badCount: 0 };
+}
+/* 她的心情随不信任感变化。心情差时更难被原谅，被怀疑时扣分更重 */
+function moodOf(st){
+  return st.susp >= 60 ? 'bad' : (st.susp >= 30 ? 'doubt' : 'normal');
+}
+/* 困意推进速度：犹豫时长（提问经过・最初 accelGrace 秒有宽限）×通话时长×困意浪潮 的乘积来加速 */
+function sleepRate(st, ctx){
+  const c = ctx || {};
+  let mul = 1 + (c.callElapsed || 0) / st.rampDiv;
+  if (c.phase === 'question') mul *= 1 + Math.max(0, (c.qElapsed || 0) - (st.accelGrace || 0)) / st.accelDiv; /* 阅读时间部分有宽限 */
+  if (c.wave) mul *= st.waveMul;
+  if (mul > 6) mul = 6;
+  return { rate: st.tick * mul, mul };
+}
+/* 困意浪潮：从 waveStart 秒开始，每 waveCycle 秒持续 waveDur 秒 */
+function isWave(st, t){
+  if (t < st.waveStart) return false;
+  return ((t - st.waveStart) % st.waveCycle) < st.waveDur;
+}
+function checkEnd(st){
+  if (st.susp >= 100) return 'breakup';
+  if (st.sleep >= 100) return 'sleep';
+  return null;
+}
+function advanceTime(st, sec, ctx){
+  st.sleep = clamp100(st.sleep + sec * sleepRate(st, ctx).rate);
+  if (st.creep) st.susp = clamp100(st.susp + sec * st.creep);
+  return checkEnd(st);
+}
+function applyAnswer(st, opt, elapsedSec){
+  const slow = elapsedSec > st.slowSec;
+  if (slow) st.susp += st.slowPenalty;
+  const mood = moodOf(st);
+  let d = opt.d;
+  if (d < 0 && (st.rage || mood === 'bad')) d = Math.ceil(d / 2); /* 心情差的时候不易消气 */
+  if (d > 0){ if (mood === 'doubt') d += 2; else if (mood === 'bad') d += 3; } /* 被怀疑时扣分更重 */
+  st.susp = clamp100(st.susp + d);
+  st.sleep = clamp100(st.sleep + opt.s);
+  /* 撒娇模式：连续答得好她就会心情大好，声音变得甜腻、困意上升（平庸或糟糕的回答会中断） */
+  let combo = 0;
+  if (opt.d < 0){
+    st.streak++; st.goodCount++;
+    if (st.streak >= 2 && st.comboSleep > 0){ combo = Math.min(st.comboMax, st.comboSleep * (st.streak - 1)); st.sleep = clamp100(st.sleep + combo); }
+  } else { st.streak = 0; if (opt.d >= 14) st.badCount++; }
+  if (st.streak > st.maxStreak) st.maxStreak = st.streak;
+  const q = st.qs[st.qi];
+  if (q && q.followup){ if (opt.d < 0) st.fuPass++; else st.fuFail++; }
+  if (opt.mem && FOLLOWUPS[opt.mem] && !st.mems.some(m => m.key === opt.mem)) st.mems.push({ key: opt.mem, at: st.qi, used: false });
+  st.qi++;
+  return { slow, combo, streak: st.streak, end: checkEnd(st) };
+}
+/* 下一次出题前调用：若距某次承诺已过 fuGap 题，就把这道题换成追问 */
+function injectFollowup(st){
+  if (st.fuLeft <= 0 || st.qi >= st.totalQ) return null;
+  if (st.qs[st.qi] && st.qs[st.qi].trap) return null; /* 地雷题是最终关的特色，不替换掉 */
+  const m = st.mems.find(x => !x.used && st.qi - x.at >= st.fuGap);
+  if (!m) return null;
+  m.used = true; st.fuLeft--;
+  st.qs[st.qi] = FOLLOWUPS[m.key];
+  return st.qs[st.qi];
+}
+function applyAizuchi(st, hit){
+  if (hit) st.azHit++; else st.azMiss++;
+  st.susp = clamp100(st.susp + (hit ? AIZUCHI_HIT : AIZUCHI_MISS));
+  st.aizuchiDone++;
+  return checkEnd(st);
+}
+function applySlap(st){
+  if (st.slapsLeft <= 0) return false;
+  st.slapsLeft--;
+  st.sleep = clamp100(st.sleep + SLAP_SLEEP);
+  st.susp = clamp100(st.susp + SLAP_SUSP);
+  return true;
+}
+globalThis.__NK__ = { STAGES, QUESTIONS, TRAPS, FOLLOWUPS, AIZUCHI, ENDINGS, CLEAR_KINDS, RAGE_GOOD_REACTS, finalEnding, titleOf, allHonneQuestions, honneGroups, POOLS, injectFollowup, newState, drawQuestions, shuffled, advanceTime, applyAnswer, applyAizuchi, applySlap, checkEnd, moodOf, sleepRate, isWave };
+</script>
+
+<script>
+'use strict';
+/* ================= UI・進行 ================= */
+const $ = id => document.getElementById(id);
+const nowS = () => performance.now() / 1000;
+let S = null;
+function storeGet(k){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function storeSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function unlockedEndings(){ return storeGet('nk_endings_v1') || {}; }
+function clearedStages(){ return storeGet('nk_clears_v1') || {}; }
+function addBubble(cls, text){
+  const d = document.createElement('div');
+  d.className = 'bbl ' + cls; d.textContent = text;
+  const log = $('log');
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  setTimeout(() => { log.scrollTop = log.scrollHeight; }, 60);
+  if (cls === 'her' || cls === 'react'){
+    const nt = $('nowText');
+    if (nt) nt.textContent = text;
+  }
+}
+function fmtTime(sec){
+  const m = Math.floor(sec/60), s = Math.floor(sec%60);
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+/* 到达的问题序号（最后出到的那题）。结果画面・分享图・X 分享共用 */
+function reachedNo(){ return S.qNo || 0; }
+function renderGauges(){
+  const st = S.st;
+  $('gSleep').style.width = st.sleep + '%';
+  $('gSusp').style.width = st.susp + '%';
+  $('vSleep').textContent = Math.round(st.sleep);
+  $('vSusp').textContent = Math.round(st.susp);
+  const ow = $('optsWrap');
+  ow.style.filter = (S.phase === 'question' && st.sleep >= 50) ? 'blur(' + Math.min(2.6, (st.sleep - 50) / 18).toFixed(1) + 'px)' : '';
+  ow.classList.toggle('sway', S.phase === 'question' && st.sleep >= 70);
+  const nb = $('nowBox');
+  if (nb) nb.classList.toggle('sway', S.phase === 'question' && st.sleep >= 70);
+  const hb = $('honneBtn');
+  const cur = st.qs && st.qs[st.qi];
+  if (S.phase === 'question' && cur && st.sleep >= st.honneAt){
+    hb.style.display = 'block';
+    hb.innerHTML = '<span class="hl">💤 太困了，真心话要出来了…</span>「' + cur.honne + '」';
+  } else hb.style.display = 'none';
+  $('slapLeft').textContent = st.slapsLeft;
+  $('slapBtn').style.display = (S.phase === 'question' || S.phase === 'aizuchi') && st.slapsLeft > 0 ? 'block' : 'none';
+  const rm = $('rateMul');
+  if (rm){
+    let txt = '';
+    if (S.waveOn) txt = '🌊波 ×' + st.waveMul.toFixed(1);
+    else if (S.curMul && S.curMul >= 1.3) txt = '加速 ×' + S.curMul.toFixed(1);
+    rm.textContent = txt;
+    rm.classList.toggle('wave', !!S.waveOn);
+  }
+  const cs = $('callStat');
+  if (cs){
+    const mood = moodOf(st);
+    if (mood === 'bad'){ cs.textContent = '● 通话中（心情不好！）'; cs.style.color = '#ff8fa5'; }
+    else if (mood === 'doubt'){ cs.textContent = '● 通话中（她在怀疑…）'; cs.style.color = '#ffd76a'; }
+    else if (st.streak >= 2){ cs.textContent = '● 💗撒娇模式（好困…）'; cs.style.color = '#ff9db4'; }
+    else { cs.textContent = '● 通话中'; cs.style.color = '#9fe8a8'; }
+  }
+}
+function renderStageList(){
+  const cl = clearedStages();
+  $('stageList').innerHTML = '<div class="sl-t">选一个关卡吧</div>' + STAGES.map((sd, i) =>
+    '<button class="stageCard' + (sd.rage ? ' rage' : '') + (S.selStage === i ? ' sel' : '') + '" id="stageCard' + i + '" onclick="NK.pickStage(' + i + ')">' +
+    '<span class="st-t">' + (sd.rage ? '最终关' : '关卡' + (i + 1)) + '「' + sd.short + '」</span>' +
+    (cl[sd.id] ? '<span class="st-badge">🏅 已通关</span>' : '') +
+    '<div class="st-d">' + sd.desc + '</div></button>'
+  ).join('');
+}
+function showQuestion(){
+  if (S.phase === 'end') return;
+  const st = S.st;
+  S.phase = 'question'; S.qStart = nowS(); S.qNo = st.qi + 1;
+  injectFollowup(st); /* 追分会通过 qcount 的「🔁 追问！」提示 */
+  const q = st.qs[st.qi];
+  $('qcount').textContent = (q.followup ? '🔁 追问！ ' : '') + '「' + STAGES[st.stage].short + '」質問 ' + (st.qi + 1) + ' / ' + st.totalQ;
+  addBubble('her', q.q);
+  const order = shuffled([0, 1, 2]);
+  S.curOrder = order;
+  $('optsWrap').innerHTML = order.map(oi => '<button class="opt" onclick="NK.answer(' + oi + ')">' + q.opts[oi].t + '</button>').join('');
+  renderGauges();
+}
+function afterReaction(){
+  if (S.phase === 'end') return;
+  const st = S.st;
+  const over = checkEnd(st); /* 反应期间会暂缓判定，所以在这里结算（防止最后一题睡着却算通关） */
+  if (over){ endGame(over); return; }
+  if (st.qi >= st.totalQ){ endGame('clear'); return; }
+  if (st.aizuchiAfter.includes(st.qi)) startAizuchi();
+  else showQuestion();
+}
+function startAizuchi(){
+  const st = S.st;
+  S.phase = 'aizuchi';
+  const a = AIZUCHI[Math.min(st.aizuchiDone, AIZUCHI.length - 1)];
+  const width = Math.min(0.34, (a.zone[1] - a.zone[0]) * st.azWidthMul * (1 - st.sleep / 300));
+  S.az = { t0: nowS(), dur: Math.max(0.85, st.azBase - st.sleep * 0.005), a: a.zone[0], b: a.zone[0] + width };
+  $('amonText').textContent = a.line;
+  const nt2 = $('nowText'); if (nt2) nt2.textContent = a.line;
+  $('aizuchi').style.display = 'block';
+  const z = $('timingZone');
+  z.style.left = (S.az.a * 100) + '%'; z.style.width = ((S.az.b - S.az.a) * 100) + '%';
+  $('qcount').textContent = '她在说话……别漏掉附和的时机';
+  renderGauges();
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(azFrame);
+}
+/* 附和条：按 100ms 步进的话，最终关的判定区（约 0.1 秒）会被指针跳过，所以逐帧绘制 */
+function azFrame(){
+  if (S.phase !== 'aizuchi' || !S.az) return;
+  const pos = (nowS() - S.az.t0) / S.az.dur;
+  $('timingMark').style.left = Math.min(100, pos * 100) + '%';
+  requestAnimationFrame(azFrame);
+}
+function resolveAizuchi(hit){
+  const st = S.st;
+  S.phase = 'reaction';
+  $('aizuchi').style.display = 'none';
+  const end = applyAizuchi(st, hit);
+  addBubble('sys', hit ? '（附和成功）' : '（附和失败…「喂，在听吗？」）');
+  renderGauges();
+  if (end) setTimeout(() => endGame(end), 900);
+  else setTimeout(showQuestion, 1100);
+}
+function endGame(kind0, cause){
+  if (S.phase === 'end') return;
+  const kind = finalEnding(S.st, kind0, cause);
+  S.phase = 'end'; S.st.end = kind;
+  $('aizuchi').style.display = 'none';
+  $('optsWrap').innerHTML = ''; $('honneBtn').style.display = 'none'; $('slapBtn').style.display = 'none';
+  $('qcount').textContent = '';
+  const un = unlockedEndings(); un[kind] = true; storeSet('nk_endings_v1', un);
+  if (kind === 'honne'){
+    const hn = storeGet('nk_honne_v1') || {}; hn[S.st.qs[S.st.qi].q] = true; storeSet('nk_honne_v1', hn);
+  }
+  if (CLEAR_KINDS.includes(kind)){
+    const cl = clearedStages(); cl[STAGES[S.st.stage].id] = true; storeSet('nk_clears_v1', cl);
+  }
+  const E = ENDINGS[kind];
+  const won = CLEAR_KINDS.includes(kind);
+  const er = $('endResult');
+  er.className = won ? 'win' : 'lose';
+  er.innerHTML = (won ? '🎉 通关！' : '💀 失败…') + '<small>' + (won ? '全' + S.st.totalQ + '问都撑住了' : reachedNo() + '问处' + LOSE_WHY[kind]) + '</small>';
+  $('endTitle').textContent = E.title;
+  $('endSub').textContent = E.sub;
+  if (kind === 'honne' && S.st.fatalLine){
+    $('endLine').style.display = 'block';
+    $('endLineText').textContent = '「' + S.st.fatalLine + '」';
+  } else $('endLine').style.display = 'none';
+  const cleared = CLEAR_KINDS.includes(kind);
+  const reached = cleared ? '全' + S.st.totalQ + '问通关' : reachedNo() + '问处结束';
+  S.title = titleOf(S.st, kind, reachedNo());
+  $('endStats').innerHTML = '<span class="ttlb">🏷️ 称号「' + S.title + '」</span><br>' + E.name + '<br>关卡：' + STAGES[S.st.stage].short + '<br>到达：' + reached + '<br>最终状态：困意 ' + Math.round(S.st.sleep) + ' ／ 不信任感 ' + Math.round(S.st.susp) + '<br>通话时长：' + fmtTime(nowS() - S.startedAt);
+  renderZukan($('zukan'));
+  setTimeout(() => $('endScr').classList.add('on'), 700);
+  S.lastEnding = kind;
+}
+const LOSE_WHY = { sleep: '睡着了', breakup: '被甩了', slapped: '被甩了', honne: '真心话脱口而出了' };
+function renderZukan(el){
+  const un = unlockedEndings();
+  const got = Object.keys(ENDINGS).filter(k => un[k]).length;
+  el.innerHTML = '<div class="zt">📖 结局图鉴（' + got + ' / ' + Object.keys(ENDINGS).length + '）</div>' +
+    Object.keys(ENDINGS).map(k => {
+      const e = ENDINGS[k];
+      return un[k]
+        ? '<div class="zend"><span class="zi">' + e.icon + '</span><span>' + e.name + '</span></div>'
+        : '<div class="zend locked"><span class="zi">🔒</span><span>？？？</span></div>';
+    }).join('') + renderHonneZukan();
+}
+/* 真心话图鉴：收集在真心话结局里脱口而出的句子（追问的问题在解锁前保持隐藏） */
+function renderHonneZukan(){
+  const hn = storeGet('nk_honne_v1') || {}, all = allHonneQuestions();
+  const got = all.filter(q => hn[q.q]).length;
+  return '<details class="hz"><summary>🗯️ 真心话图鉴（' + got + ' / ' + all.length + '）</summary>' +
+    honneGroups().map(g => '<div class="hzg">' + g.name + '（' + g.qs.filter(q => hn[q.q]).length + ' / ' + g.qs.length + '）</div>' + g.qs.map(q => hn[q.q]
+      ? '<div class="hzi"><span class="hq">' + q.q + '</span>「' + q.honne + '」</div>'
+      : '<div class="hzi locked"><span class="hq">' + (q.followup ? '（追问的问题）' : q.q) + '</span>？？？</div>').join('')).join('') + '</details>';
+}
+const NK = {
+  pickStage(i){
+    S.selStage = i;
+    storeSet('nk_stage_v1', i); /* 「再打一次」是 reload，所以要记住选中的关卡 */
+    renderStageList();
+  },
+  start(){
+    const qs = drawQuestions(S.selStage);
+    S.st = newState(S.selStage, qs); S.phase = 'question'; S.startedAt = nowS(); S.waveOn = false; S.curMul = 1;
+    $('startScr').classList.remove('on');
+    $('log').innerHTML = '';
+    addBubble('sys', '凌晨 1:07 ─ 美咲来电');
+    addBubble('her', STAGES[S.selStage].hello);
+    showQuestion();
+  },
+  answer(i){
+    if (S.phase !== 'question') return;
+    const st = S.st, q = st.qs[st.qi], opt = q.opts[i];
+    const res = applyAnswer(st, opt, nowS() - S.qStart);
+    $('optsWrap').innerHTML = '';
+    addBubble('me', opt.t);
+    if (res.slow) addBubble('sys', '（回答太慢…不信任感上升）');
+    /* 最终关：只有反应仍甜蜜的旧题（sweet）才替换成统一的怒意回应，其余用各题专属的怒意回应 */
+    addBubble('react', (st.rage && opt.d < 0 && q.sweet) ? RAGE_GOOD_REACTS[st.qi % RAGE_GOOD_REACTS.length] : opt.r);
+    S.phase = 'reaction';
+    renderGauges();
+    if (res.end) setTimeout(() => endGame(res.end), 1300);
+    else setTimeout(afterReaction, 1700);
+  },
+  un(){
+    if (S.phase !== 'aizuchi') return;
+    const pos = (nowS() - S.az.t0) / S.az.dur;
+    resolveAizuchi(pos >= S.az.a && pos <= S.az.b);
+  },
+  slap(){
+    if (S.phase !== 'question' && S.phase !== 'aizuchi') return;
+    if (!applySlap(S.st)) return;
+    addBubble('sys', '（啪！人醒了，但被起疑了）');
+    renderGauges();
+    const end = checkEnd(S.st);
+    if (end) endGame(end, 'slap');
+  },
+  honne(){
+    if (S.phase !== 'question' || S.st.sleep < S.st.honneAt) return;
+    const st = S.st;
+    st.fatalLine = st.qs[st.qi].honne;
+    $('optsWrap').innerHTML = ''; $('honneBtn').style.display = 'none';
+    addBubble('me', st.fatalLine);
+    S.phase = 'reaction';
+    setTimeout(() => endGame('honne'), 900);
+  },
+  shareX(){
+    const kind = S.lastEnding || 'clear', E = ENDINGS[kind], st = S.st;
+    const won = CLEAR_KINDS.includes(kind);
+    const lines = ['📞『喂，醒着吗？』' + (st.rage ? '最终关' : '关卡' + (st.stage + 1)) + '「' + STAGES[st.stage].short + '」', ''];
+    if (won) lines.push('🎉 通关！全' + st.totalQ + '问都撑住了');
+    else lines.push('💀 失败… ' + reachedNo() + '问处' + LOSE_WHY[kind]);
+    if (kind === 'honne' && st.fatalLine) lines.push('🗯️「' + st.fatalLine + '」');
+    else lines.push(E.icon + ' ' + E.name);
+    lines.push('🏷️ 称号「' + (S.title || '') + '」');
+    lines.push('😴 困意 ' + Math.round(st.sleep) + '／💔 不信任感 ' + Math.round(st.susp));
+    lines.push('', '#喂醒着吗');
+    const text = lines.join('\n');
+    S.lastShareText = text;
+    try { window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://red-freegames.github.io/neoki/'), '_blank'); } catch(e){}
+  },
+};
+/* ---- 初始化＆主循环 ---- */
+S = { st: newState(1, []), phase: 'start', qStart: 0, startedAt: 0, az: null, lastEnding: null, selStage: 1, curOrder: [0, 1, 2], waveOn: false, curMul: 1 };
+{ const ls = storeGet('nk_stage_v1'); if (typeof ls === 'number' && STAGES[ls]) S.selStage = ls; }
+renderStageList();
+renderZukan($('zukanStart'));
+/* 主循环：按真实经过时间推进（终端卡顿时间隔变长，困意也不会变慢）。
+   离开画面期间（锁屏・切换标签页）暂停通话 */
+let lastTick = nowS(), hiddenAt = null;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){ hiddenAt = nowS(); return; }
+  if (hiddenAt === null) return;
+  const gap = nowS() - hiddenAt; hiddenAt = null; lastTick = nowS();
+  if (S && S.phase !== 'start' && S.phase !== 'end'){ S.startedAt += gap; S.qStart += gap; if (S.az) S.az.t0 += gap; }
+});
+setInterval(() => {
+  const tNow = nowS(), dt = Math.min(0.25, Math.max(0, tNow - lastTick)); lastTick = tNow;
+  if (!S || S.phase === 'start' || S.phase === 'end' || document.hidden) return;
+  const callElapsed = nowS() - S.startedAt;
+  const wave = isWave(S.st, callElapsed);
+  S.waveOn = wave;
+  const ctx = { phase: S.phase, qElapsed: S.phase === 'question' ? nowS() - S.qStart : 0, callElapsed: callElapsed, wave: wave };
+  S.curMul = sleepRate(S.st, ctx).mul;
+  if (S.phase !== 'reaction'){
+    const end = advanceTime(S.st, dt, ctx);
+    if (end){ endGame(end); return; }
+  } else {
+    advanceTime(S.st, dt, ctx); /* 反应期间不做结束判定，只推进时间 */
+  }
+  $('callTime').textContent = fmtTime(nowS() - S.startedAt);
+  if (S.phase === 'aizuchi' && S.az){
+    const pos = (nowS() - S.az.t0) / S.az.dur;
+    $('timingMark').style.left = Math.min(100, pos * 100) + '%';
+    if (pos > 1) resolveAizuchi(false);
+  }
+  renderGauges();
+}, 100);
+globalThis.__NK_UI__ = { NK, state: () => S, setSleep: v => { S.st.sleep = v; renderGauges(); }, setSusp: v => { S.st.susp = v; renderGauges(); } };
+</script>
+</body>
+</html>
