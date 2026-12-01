@@ -222,7 +222,6 @@
     <div class="sub" id="endSub"></div>
     <div id="endLine" style="display:none"><div class="el">最后脱口而出的一句话</div><div class="ev" id="endLineText"></div></div>
     <div id="endStats"></div>
-    <button class="bigbtn" onclick="NK.shareX()">𝕏 分享</button>
     <button class="ghostbtn" onclick="location.reload()">再打一次电话</button>
     <div id="zukan" style="width:100%"></div>
     <p class="credit">中文本地化改编自
@@ -965,7 +964,7 @@ function finalEnding(st, kind, cause){
   if (kind === 'breakup' && cause === 'slap') return 'slapped';
   return kind;
 }
-/* 称号：用一句话概括这局的特征（显示在结果画面・分享图上） */
+/* 称号：用一句话概括这局的特征（显示在结果画面） */
 function titleOf(st, kind, reached){
   const used = st.slapMax - st.slapsLeft;
   if (CLEAR_KINDS.includes(kind)){
@@ -1126,7 +1125,7 @@ function fmtTime(sec){
   const m = Math.floor(sec/60), s = Math.floor(sec%60);
   return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
 }
-/* 到达的问题序号（最后出到的那题）。结果画面・分享图・X 分享共用 */
+/* 到达的问题序号（最后出到的那题）。结果画面共用 */
 function reachedNo(){ return S.qNo || 0; }
 function renderGauges(){
   const st = S.st;
@@ -1258,7 +1257,6 @@ function endGame(kind0, cause){
   $('endStats').innerHTML = '<span class="ttlb">🏷️ 称号「' + S.title + '」</span><br>' + E.name + '<br>关卡：' + STAGES[S.st.stage].short + '<br>到达：' + reached + '<br>最终状态：困意 ' + Math.round(S.st.sleep) + ' ／ 不信任感 ' + Math.round(S.st.susp) + '<br>通话时长：' + fmtTime(nowS() - S.startedAt);
   renderZukan($('zukan'));
   setTimeout(() => $('endScr').classList.add('on'), 700);
-  S.lastEnding = kind;
 }
 const LOSE_WHY = { sleep: '睡着了', breakup: '被甩了', slapped: '被甩了', honne: '真心话脱口而出了' };
 function renderZukan(el){
@@ -1332,24 +1330,9 @@ const NK = {
     S.phase = 'reaction';
     setTimeout(() => endGame('honne'), 900);
   },
-  shareX(){
-    const kind = S.lastEnding || 'clear', E = ENDINGS[kind], st = S.st;
-    const won = CLEAR_KINDS.includes(kind);
-    const lines = ['📞『喂，醒着吗？』' + (st.rage ? '最终关' : '关卡' + (st.stage + 1)) + '「' + STAGES[st.stage].short + '」', ''];
-    if (won) lines.push('🎉 通关！全' + st.totalQ + '问都撑住了');
-    else lines.push('💀 失败… ' + reachedNo() + '问处' + LOSE_WHY[kind]);
-    if (kind === 'honne' && st.fatalLine) lines.push('🗯️「' + st.fatalLine + '」');
-    else lines.push(E.icon + ' ' + E.name);
-    lines.push('🏷️ 称号「' + (S.title || '') + '」');
-    lines.push('😴 困意 ' + Math.round(st.sleep) + '／💔 不信任感 ' + Math.round(st.susp));
-    lines.push('', '#喂醒着吗');
-    const text = lines.join('\n');
-    S.lastShareText = text;
-    try { window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://red-freegames.github.io/neoki/'), '_blank'); } catch(e){}
-  },
 };
 /* ---- 初始化＆主循环 ---- */
-S = { st: newState(1, []), phase: 'start', qStart: 0, startedAt: 0, az: null, lastEnding: null, selStage: 1, curOrder: [0, 1, 2], waveOn: false, curMul: 1 };
+S = { st: newState(1, []), phase: 'start', qStart: 0, startedAt: 0, az: null, selStage: 1, curOrder: [0, 1, 2], waveOn: false, curMul: 1 };
 { const ls = storeGet('nk_stage_v1'); if (typeof ls === 'number' && STAGES[ls]) S.selStage = ls; }
 renderStageList();
 renderZukan($('zukanStart'));
